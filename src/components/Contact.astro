@@ -6,14 +6,11 @@ import Icon from "./Icon.astro";
 <section id="kontakt" class="divider graph">
   <div class="label">[04] Kontakt</div>
   <h2>
-    Was wiederholst du ständig<span class="accent">?</span>
+    Zeit für ein erstes Gespräch<span class="accent">?</span>
   </h2>
-  <p>
-    Fang einfach mit „Ich muss immer wieder …“ an. Ein Beispiel reicht. Ich melde mich mit einer
-    Idee, wie du dir die Arbeit sparen kannst.
-  </p>
+  <p>Schreib mir, wann es dir passt, oder ruf mich direkt an. Du brauchst nichts vorzubereiten.</p>
   <div class="email">
-    <a class="button" href={"mailto:" + CV.email}>
+    <a class="button" href={`mailto:${CV.email}?subject=Termin%20zum%20Kennenlernen`}>
       {CV.email} <Icon name="diagonal" />
     </a>
     <button hidden title="E-Mail-Adresse kopieren" aria-label="E-Mail-Adresse kopieren">
