@@ -1,6 +1,7 @@
 ---
 import CV from "../content/cv.json";
 import { cleanLink } from "../utils/link";
+import Metadata from "./Metadata.astro";
 
 const career = Object.values(CV.history).flat();
 const title = `${CV.name} – ${CV.title} | CV`;
@@ -11,13 +12,9 @@ const description = `${CV.name}, ${CV.title} in ${CV.location}. Experience in Py
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <Metadata title={title} description={description} path="/cv/" locale="en_US" />
     <link rel="stylesheet" href="/print.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL("/cv/", Astro.site)} />
     <slot name="head" />
   </head>
   <body>

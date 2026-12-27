@@ -9,7 +9,7 @@ export interface Project {
   description: string;
   url?: string;
   screenshot?: string;
-  cover?: { image: string; caption: string };
+  cover?: { image: string; alt: string; caption: string };
 }
 
 export const projects: Project[] = [
@@ -31,6 +31,7 @@ export const projects: Project[] = [
     slug: "lodge2713",
     cover: {
       image: "/images/lodge.webp",
+      alt: "Verschneite Terrasse der Lodge 2713 mit Pool und Blick auf die Berge",
       caption:
         "Gäste finden Antworten in ihrer Sprache und können auch nach Feierabend direkt buchen.",
     },
@@ -143,6 +144,7 @@ export const projects: Project[] = [
     slug: "gerber-logistik",
     cover: {
       image: "/images/logistics.webp",
+      alt: "Orangefarbener Mobilkran mit mehreren Achsen bei Sonnenuntergang",
       caption: "Ändert die Disposition eine Tour, sehen alle sofort den neuen Plan.",
     },
     title: "Gerber Logistik",
@@ -324,6 +326,7 @@ export const projects: Project[] = [
     slug: "vfr-garching-trainingsdatenbank",
     cover: {
       image: "/images/football.webp",
+      alt: "Fußball am Spielfeldrand vor einem leeren Trainingsplatz",
       caption:
         "Die Jugendtrainer können für jede Trainingseinheit auf über 150 Übungen zurückgreifen.",
     },
