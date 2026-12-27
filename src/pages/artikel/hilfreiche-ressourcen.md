@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/Post.astro
 title: Werkzeuge und Quellen für Webprojekte
-description: Meine Sammlung von Quellen für Fotos, Schriften, Icons, Illustrationen, Farben und Django.
+metaTitle: Werkzeuge für Webdesign und Entwicklung
+description: Wo finde ich passende Fotos, Schriften und Icons? Meine Quellen für Webprojekte, vom Farbtest mit Adobe Color bis zur Arbeit mit Django.
 ---
 
 ## Fotos und Illustrationen

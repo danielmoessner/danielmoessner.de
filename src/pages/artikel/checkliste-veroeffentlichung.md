@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/Post.astro
 title: Meine Checkliste vor dem Start
-description: Was ich vor und nach der Veröffentlichung einer Website überprüfe.
+metaTitle: Checkliste für den Website-Launch
+description: Prüfe vor dem Start deiner Website die mobile Ansicht, Links, Formulare und Ladezeiten. Nach dem Start geht es um HTTPS, Weiterleitungen und die Sitemap.
 ---
 
 Zum Schluss öffne ich die Seite in einem frischen Browserfenster. Ohne gespeicherte Einstellungen und ohne Anmeldung sehe ich am ehesten, was auch die ersten Besucher sehen.

@@ -3,13 +3,18 @@ import CV from "../content/cv.json";
 import { cleanLink } from "../utils/link";
 
 const career = Object.values(CV.history).flat();
+const title = `${CV.name} – ${CV.title} | CV`;
+const description = `${CV.name}, ${CV.title} in ${CV.location}. Experience in Python, TypeScript and software architecture. Opens the print dialog.`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>cv-{CV.printname}</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <link rel="stylesheet" href="/print.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL("/cv/", Astro.site)} />
@@ -71,7 +76,15 @@ const career = Object.values(CV.history).flat();
         ))}
       </div>
     </main>
-    <script is:inline>
+    <script define:vars={{ printTitle: `cv-${CV.printname}` }}>
+      window.addEventListener("beforeprint", () => {
+        const tabTitle = document.title;
+        document.title = printTitle;
+        // Some browsers never fire afterprint. Restore the title when scripts resume.
+        setTimeout(() => {
+          document.title = tabTitle;
+        }, 0);
+      });
       window.addEventListener("load", () => window.print(), { once: true });
     </script>
   </body>

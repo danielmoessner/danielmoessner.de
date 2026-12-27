@@ -1,7 +1,8 @@
 ---
 layout: ../layouts/Article.astro
 title: Datenschutz
-description: Datenschutzerklärung von Tortuga Webdesign.
+metaTitle: Datenschutzerklärung von Tortuga Webdesign
+description: Informationen zur Verarbeitung personenbezogener Daten bei Tortuga Webdesign, zu Cookies, zur Kontaktaufnahme und zu den Rechten betroffener Personen.
 ---
 
 ## Datenschutzerklärung

@@ -11,8 +11,7 @@ interface Props {
 }
 
 const { title: pageTitle, description } = Astro.props;
-const title =
-  Astro.url.pathname === "/" ? `${CV.name} – ${pageTitle}` : `${pageTitle} – ${CV.name}`;
+const title = `${pageTitle} – ${CV.name}`;
 ---
 
 <!doctype html>

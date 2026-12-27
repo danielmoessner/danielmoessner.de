@@ -1,6 +1,8 @@
 export interface Project {
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription?: string;
   year: number;
   kind: "Website" | "Software";
   tags: string[];
@@ -14,6 +16,9 @@ export const projects: Project[] = [
   {
     slug: "versicherung-schroeder",
     title: "Versicherung Schröder",
+    metaTitle: "Website für Versicherung Schröder in München",
+    metaDescription:
+      "Für das Münchner Versicherungsbüro habe ich eine mehrsprachige Website mit Astro gestaltet. Farben und Schrift greifen das Erscheinungsbild des Büros auf.",
     year: 2026,
     kind: "Website",
     tags: ["Astro", "Tailwind CSS", "Mehrsprachig"],
@@ -30,6 +35,9 @@ export const projects: Project[] = [
         "Gäste finden Antworten in ihrer Sprache und können auch nach Feierabend direkt buchen.",
     },
     title: "Lodge 2713",
+    metaTitle: "Website mit Direktbuchung für die Lodge 2713",
+    metaDescription:
+      "Gäste der Lodge 2713 in Berchtesgaden können sich in ihrer Sprache über das Haus informieren und ihren Aufenthalt direkt auf der Website buchen.",
     year: 2025,
     kind: "Website",
     tags: ["Astro", "Tailwind CSS", "Mehrsprachig"],
@@ -41,6 +49,9 @@ export const projects: Project[] = [
   {
     slug: "ecews",
     title: "ECEWS",
+    metaTitle: "WordPress für das Entwicklungswerk ECEWS",
+    metaDescription:
+      "Das Europäische Christliche Entwicklungswerk für Syrien veröffentlicht mit WordPress selbst Berichte und Neuigkeiten zu seinen Projekten vor Ort.",
     year: 2025,
     kind: "Website",
     tags: ["WordPress"],
@@ -52,6 +63,9 @@ export const projects: Project[] = [
   {
     slug: "kunstverein-freising",
     title: "Kunstverein Freising",
+    metaTitle: "Website für den Kunstverein Freising",
+    metaDescription:
+      "Ausstellungen, Termine und Neuigkeiten an einem Ort. Der Kunstverein Freising Mohr e. V. pflegt sein wechselndes Programm selbst in WordPress.",
     year: 2025,
     kind: "Website",
     tags: ["WordPress"],
@@ -63,6 +77,9 @@ export const projects: Project[] = [
   {
     slug: "teamgreenclean",
     title: "Team Green Clean",
+    metaTitle: "Webdesign für Team Green Clean",
+    metaDescription:
+      "Die Website zeigt, welche Reinigungsarbeiten Team Green Clean in Dithmarschen und Nordfriesland übernimmt. Ich habe sie mit Astro umgesetzt.",
     year: 2024,
     kind: "Website",
     tags: ["Astro", "Tailwind CSS"],
@@ -73,6 +90,9 @@ export const projects: Project[] = [
   {
     slug: "byb-formular",
     title: "Bavaria Yacht Charter",
+    metaTitle: "Formularbaukasten für Bavaria Yacht Charter",
+    metaDescription:
+      "Bavaria Yacht Charter erstellt Anfrageformulare für mehrere Websites mit einem einzigen Werkzeug. Bei jeder Anfrage bekommt das Team eine Nachricht.",
     year: 2024,
     kind: "Software",
     tags: ["Django", "Tailwind CSS", "CMS"],
@@ -84,6 +104,7 @@ export const projects: Project[] = [
   {
     slug: "steve-werner",
     title: "Steve Werner",
+    metaTitle: "Wahlkampfwebsite für Steve Werner",
     year: 2024,
     kind: "Website",
     tags: ["Astro", "Tailwind CSS"],
@@ -95,6 +116,9 @@ export const projects: Project[] = [
   {
     slug: "jpjochims",
     title: "JP Jochims",
+    metaTitle: "Unternehmenswebsite für JP Jochims",
+    metaDescription:
+      "Auf einer Seite zeigt JP Jochims Arbeiten in der Landwirtschaft und im Straßen- und Tiefbau. Auch Bewerber können sich ein Bild vom Betrieb machen.",
     year: 2023,
     kind: "Website",
     tags: ["Tailwind CSS", "Astro"],
@@ -106,6 +130,7 @@ export const projects: Project[] = [
   {
     slug: "ramjoie-montageservice",
     title: "Ramjoie Montageservice",
+    metaTitle: "Karrierewebsite für Ramjoie Montageservice",
     year: 2023,
     kind: "Website",
     tags: ["WordPress", "CMS"],
@@ -121,6 +146,9 @@ export const projects: Project[] = [
       caption: "Ändert die Disposition eine Tour, sehen alle sofort den neuen Plan.",
     },
     title: "Gerber Logistik",
+    metaTitle: "Tourenplanung für Gerber Logistik",
+    metaDescription:
+      "Von Microsoft Access ins Web. Ich habe die Tourenplanung von Gerber so umgebaut, dass das ganze Team Änderungen sofort im eigenen Plan sieht.",
     year: 2023,
     kind: "Software",
     tags: ["Disposition", "Tourenplanung"],
@@ -130,6 +158,9 @@ export const projects: Project[] = [
   {
     slug: "factfield",
     title: "FactField",
+    metaTitle: "Marktforschungsdaten verwalten bei FactField",
+    metaDescription:
+      "Wie hat sich ein Datensatz seit der Recherche geändert? Auf der Plattform von FactField kann das Team jeden Schritt bis zur Veröffentlichung nachvollziehen.",
     year: 2023,
     kind: "Software",
     tags: ["Django", "Vue", "Event Sourcing", "AWS"],
@@ -139,6 +170,7 @@ export const projects: Project[] = [
   {
     slug: "katharina-greuner",
     title: "Katharina Greuner",
+    metaTitle: "Seminarwebsite für Katharina Greuner",
     year: 2023,
     kind: "Website",
     tags: ["Next.js", "Tailwind CSS", "CMS"],
@@ -150,6 +182,9 @@ export const projects: Project[] = [
   {
     slug: "blue-star-marketing",
     title: "Blue Star Marketing",
+    metaTitle: "B2B-Fachblog für Blue Star Marketing",
+    metaDescription:
+      "Für Silke Tolkmitt habe ich eine mehrsprachige Website mit Redaktionssystem entwickelt. Dort veröffentlicht sie Fachartikel zum B2B-Marketing.",
     year: 2022,
     kind: "Website",
     tags: ["Next.js", "CMS", "Mehrsprachig"],
@@ -160,6 +195,9 @@ export const projects: Project[] = [
   {
     slug: "bauxperte",
     title: "BauXperte",
+    metaTitle: "Digitale Visitenkarte für BauXperte",
+    metaDescription:
+      "Wie lässt sich Berufserfahrung im Bauwesen auf einer Seite zeigen? Für BauXperte habe ich eine digitale Visitenkarte mit Next.js entwickelt.",
     year: 2022,
     kind: "Website",
     tags: ["Next.js", "CMS"],
@@ -171,6 +209,9 @@ export const projects: Project[] = [
   {
     slug: "jobifyrecruitment",
     title: "Jobify Recruitment",
+    metaTitle: "Jobplattform für Jobify Recruitment",
+    metaDescription:
+      "Auf der zweisprachigen Plattform von Jobify legen Bewerber ein Profil an. Hotels und Restaurants finden dort passende Mitarbeiter für ihren Betrieb.",
     year: 2022,
     kind: "Software",
     tags: ["Django", "CMS", "Mehrsprachig"],
@@ -181,6 +222,7 @@ export const projects: Project[] = [
   {
     slug: "tonart-singhammer",
     title: "Tonart Singhammer",
+    metaTitle: "Keramik von Tonart Singhammer im Web",
     year: 2021,
     kind: "Website",
     tags: ["Gatsby", "Tailwind CSS", "CMS"],
@@ -192,6 +234,7 @@ export const projects: Project[] = [
   {
     slug: "ahs-oberland",
     title: "AHS Oberland",
+    metaTitle: "Website mit eigenem CMS für AHS Oberland",
     year: 2021,
     kind: "Website",
     tags: ["Next.js", "CMS"],
@@ -202,6 +245,9 @@ export const projects: Project[] = [
   {
     slug: "robert-sentek",
     title: "Dr. med. Robert Sentek",
+    metaTitle: "Praxiswebsite für Dr. med. Robert Sentek",
+    metaDescription:
+      "Die Website der Praxis erklärt Krankheitsbilder aus Orthopädie, Unfall- und Handchirurgie und zeigt Patienten, wie sie die Praxis erreichen.",
     year: 2021,
     kind: "Website",
     tags: ["Gatsby", "CMS", "Tailwind CSS"],
@@ -213,6 +259,7 @@ export const projects: Project[] = [
   {
     slug: "metincalis",
     title: "Metin Calis",
+    metaTitle: "Finanzierungsrechner für Metin Calis",
     year: 2021,
     kind: "Website",
     tags: ["Next.js", "CMS"],
@@ -224,6 +271,9 @@ export const projects: Project[] = [
   {
     slug: "govradar",
     title: "GovRadar",
+    metaTitle: "GovRadar für öffentliche Ausschreibungen",
+    metaDescription:
+      "Für GovRadar habe ich eine Plattform für öffentliche Ausschreibungen mitentwickelt, von der Oberfläche in Vue bis zu Backend-Diensten mit FastAPI.",
     year: 2021,
     kind: "Software",
     tags: ["FastAPI", "Vue", "Azure"],
@@ -233,6 +283,7 @@ export const projects: Project[] = [
   {
     slug: "online-kreditshop",
     title: "Online Kreditshop",
+    metaTitle: "Hauskaufrechner für den Online Kreditshop",
     year: 2021,
     kind: "Website",
     tags: ["Next.js", "CMS"],
@@ -244,6 +295,9 @@ export const projects: Project[] = [
   {
     slug: "cocoo-gmbh",
     title: "CoCOO GmbH",
+    metaTitle: "Redaktionssystem für die Seminare von CoCOO",
+    metaDescription:
+      "Mit einem Redaktionssystem in Django verwaltet die CoCOO GmbH ihre Seminare und Coachings zu Digitalisierung und agilen Methoden selbst.",
     year: 2021,
     kind: "Website",
     tags: ["Django", "Tailwind CSS", "CMS"],
@@ -255,6 +309,9 @@ export const projects: Project[] = [
   {
     slug: "parkservice-maier",
     title: "Parkservice Maier",
+    metaTitle: "Parkplatzbuchung für Parkservice Maier",
+    metaDescription:
+      "Ich habe die WordPress-Seite des Parkservices am Münchner Flughafen vereinfacht. Reisende konnten ihren Parkplatz direkt über ein Formular reservieren.",
     year: 2021,
     kind: "Website",
     tags: ["WordPress", "CMS"],
@@ -271,6 +328,9 @@ export const projects: Project[] = [
         "Die Jugendtrainer können für jede Trainingseinheit auf über 150 Übungen zurückgreifen.",
     },
     title: "VfR Garching",
+    metaTitle: "Fußballtraining planen beim VfR Garching",
+    metaDescription:
+      "Aus über 150 Übungen stellen die Jugendtrainer des VfR Garching individuelle Trainingseinheiten zusammen. Dafür habe ich eine Anwendung mit Django gebaut.",
     year: 2021,
     kind: "Software",
     tags: ["Django", "CMS", "Tailwind CSS"],
@@ -281,6 +341,7 @@ export const projects: Project[] = [
   {
     slug: "der-recyclist",
     title: "Der Recyclist",
+    metaTitle: "Website für „Der Recyclist“ in München",
     year: 2021,
     kind: "Website",
     tags: ["Gatsby", "CMS", "Tailwind CSS"],
@@ -291,6 +352,7 @@ export const projects: Project[] = [
   {
     slug: "supco-gmbh",
     title: "SUPCO GmbH",
+    metaTitle: "Mehrsprachige Webflow-Website für SUPCO",
     year: 2021,
     kind: "Website",
     tags: ["Webflow", "CMS", "Mehrsprachig"],
@@ -301,6 +363,9 @@ export const projects: Project[] = [
   {
     slug: "pz-mo-update",
     title: "Präventionszentrum München Ost – Relaunch",
+    metaTitle: "Relaunch für das Präventionszentrum München Ost",
+    metaDescription:
+      "Beim Relaunch mit Webflow rückten die Geräte zur Luftreinigung in den Mittelpunkt. Die Website zeigt dazu Fallstudien und Forschungsergebnisse.",
     year: 2020,
     kind: "Website",
     tags: ["Webflow", "CMS"],
@@ -312,6 +377,7 @@ export const projects: Project[] = [
   {
     slug: "id-gebaeudemanagement",
     title: "I.D. Gebäudemanagement",
+    metaTitle: "Website für I.D. Gebäudemanagement",
     year: 2020,
     kind: "Website",
     tags: ["Tailwind CSS", "Sapper"],
@@ -323,6 +389,9 @@ export const projects: Project[] = [
   {
     slug: "clever-und-entspannt-lernen",
     title: "Clever & entspannt lernen",
+    metaTitle: "Website für Clever & entspannt lernen",
+    metaDescription:
+      "Die Website von Susanne Sölch stellt Lerncoaching und Entspannungsangebote für Kinder und Jugendliche vor. Ich habe sie mit Bootstrap umgesetzt.",
     year: 2020,
     kind: "Website",
     tags: ["Bootstrap 4"],
@@ -334,6 +403,7 @@ export const projects: Project[] = [
   {
     slug: "schoster-development",
     title: "Schoster Development",
+    metaTitle: "Portfolio für Schoster Development",
     year: 2020,
     kind: "Website",
     tags: ["Tailwind CSS"],
@@ -345,6 +415,7 @@ export const projects: Project[] = [
   {
     slug: "rabe-sport-gmbh",
     title: "Rabe Sport GmbH",
+    metaTitle: "Website für die Sportagentur Rabe Sport",
     year: 2020,
     kind: "Website",
     tags: ["Webflow", "CMS"],
@@ -356,6 +427,9 @@ export const projects: Project[] = [
   {
     slug: "franco-pioli-datenschutz-und-vereinsmanagement",
     title: "Franco Pioli",
+    metaTitle: "Vereinsportal für Franco Pioli",
+    metaDescription:
+      "Für die Datenschutzberatung von Franco Pioli habe ich einen geschützten Bereich gebaut. Jeder Verein sah dort nur seine eigenen Anleitungen und Artikel.",
     year: 2020,
     kind: "Software",
     tags: ["Django", "CMS", "Tailwind CSS"],
@@ -366,6 +440,7 @@ export const projects: Project[] = [
   {
     slug: "internationale-gesellschaft-orientalischer-christen-ev",
     title: "IGOC e. V.",
+    metaTitle: "Vereinswebsite für die IGOC e. V.",
     year: 2019,
     kind: "Website",
     tags: ["Webflow", "CMS"],
@@ -377,6 +452,9 @@ export const projects: Project[] = [
   {
     slug: "sefa-sahin-kues-gutachter",
     title: "Sefa Sahin - KÜS Gutachter",
+    metaTitle: "Schadenmeldung mit Fotos für Sefa Sahin",
+    metaDescription:
+      "Für den KÜS-Gutachter Sefa Sahin habe ich einen Bildupload integriert. Wer einen Schaden am Auto meldet, kann die passenden Fotos direkt mitschicken.",
     year: 2019,
     kind: "Website",
     tags: ["Webflow"],
@@ -388,6 +466,7 @@ export const projects: Project[] = [
   {
     slug: "silke-tolkmitt-marketingmanagement",
     title: "Silke Tolkmitt",
+    metaTitle: "Persönliche Website für Silke Tolkmitt",
     year: 2019,
     kind: "Website",
     tags: ["Webflow"],
@@ -398,6 +477,9 @@ export const projects: Project[] = [
   {
     slug: "qc-quality-control",
     title: "QC Quality Control",
+    metaTitle: "Produktkatalog für QC Quality Control",
+    metaDescription:
+      "Mit Django habe ich einen Katalog für die Halbleiter- und Pharmaindustrie entwickelt. Das Team konnte neue Produkte selbst eintragen.",
     year: 2019,
     kind: "Website",
     tags: ["Django", "Bootstrap 4", "CMS"],
@@ -408,6 +490,7 @@ export const projects: Project[] = [
   {
     slug: "the-corner-house",
     title: "The Corner House",
+    metaTitle: "Pub-Website für The Corner House in Moosburg",
     year: 2019,
     kind: "Website",
     tags: ["Django", "CMS"],
@@ -419,6 +502,7 @@ export const projects: Project[] = [
   {
     slug: "sn-trockenbau-gmbh",
     title: "SN Trockenbau GmbH",
+    metaTitle: "Handwerkerwebsite für SN Trockenbau",
     year: 2019,
     kind: "Website",
     tags: ["Webflow", "CMS"],
@@ -430,6 +514,7 @@ export const projects: Project[] = [
   {
     slug: "selma-selcuk-haarsysteme",
     title: "Selma Selcuk Haarsysteme",
+    metaTitle: "Website für Selma Selcuk Haarsysteme",
     year: 2019,
     kind: "Website",
     tags: ["Webflow"],
@@ -440,6 +525,7 @@ export const projects: Project[] = [
   {
     slug: "katzenbetreuung-tigerfreund",
     title: "Katzenbetreuung Tigerfreund",
+    metaTitle: "Website für Katzenbetreuung Tigerfreund",
     year: 2019,
     kind: "Website",
     tags: ["Webflow"],
@@ -450,6 +536,7 @@ export const projects: Project[] = [
   {
     slug: "healed-me-i-won-the-lottery",
     title: "Anne Munoru",
+    metaTitle: "Buchwebsite für Anne Munoru",
     year: 2019,
     kind: "Website",
     tags: ["HTML & CSS"],
@@ -460,6 +547,9 @@ export const projects: Project[] = [
   {
     slug: "praeventionszentrum-muenchen-ost",
     title: "Präventionszentrum München Ost",
+    metaTitle: "Fitness im Präventionszentrum München Ost",
+    metaDescription:
+      "Die erste Website stellte das Fitnessangebot des Präventionszentrums München Ost vor. Als sich das Angebot änderte, habe ich 2020 die Seite neu aufgebaut.",
     year: 2018,
     kind: "Website",
     tags: ["Webflow"],
@@ -470,6 +560,7 @@ export const projects: Project[] = [
   {
     slug: "schaetz-shop-autozubehoer-fuer-ihren-mercedes",
     title: "Schätz Shop",
+    metaTitle: "Onlineshop für Schätz mit Shopware",
     year: 2018,
     kind: "Website",
     tags: ["Shopware 5"],
@@ -480,6 +571,9 @@ export const projects: Project[] = [
   {
     slug: "maschinenverleih-schaetz",
     title: "Schätz Maschinenverleih",
+    metaTitle: "Mietsoftware für den Schätz Maschinenverleih",
+    metaDescription:
+      "Für Schätz habe ich eine Software entwickelt, mit der das Team Maschinen verwaltete und aus Reservierungen Mietverträge und Rechnungen erstellte.",
     year: 2018,
     kind: "Software",
     tags: ["Bootstrap 4", "Django", "CMS"],
@@ -490,6 +584,7 @@ export const projects: Project[] = [
   {
     slug: "kristina-boess-yoga-und-coaching",
     title: "Kristina Böss - Yoga & Coaching",
+    metaTitle: "Yoga-Website für Kristina Böss",
     year: 2017,
     kind: "Website",
     tags: ["Bootstrap 4"],
@@ -501,6 +596,9 @@ export const projects: Project[] = [
   {
     slug: "schaetz-bautrockner-verleih",
     title: "Schätz Bautrocknerverleih",
+    metaTitle: "Website für den Schätz Bautrocknerverleih",
+    metaDescription:
+      "Mit der Website für die Vermietung von Bautrocknern begann meine Arbeit für Schätz. Später wurde die Seite Teil des größeren Maschinenverleihs.",
     year: 2017,
     kind: "Website",
     tags: ["CMS"],

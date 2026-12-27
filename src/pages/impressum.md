@@ -1,7 +1,8 @@
 ---
 layout: ../layouts/Article.astro
 title: Impressum
-description: Anbieter und Kontaktdaten von Tortuga Webdesign.
+metaTitle: Impressum von Tortuga Webdesign
+description: Anschrift, Telefonnummer und E-Mail-Adresse von Daniel Mößner, dem Ansprechpartner für Tortuga Webdesign in Eching bei München.
 ---
 
 ## Tortuga Webdesign

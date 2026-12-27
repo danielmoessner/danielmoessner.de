@@ -1,7 +1,7 @@
 ---
 import Article from "./Article.astro";
 interface Props {
-  frontmatter: { title: string; description: string };
+  frontmatter: { title: string; metaTitle?: string; description: string };
 }
 const { frontmatter } = Astro.props;
 ---

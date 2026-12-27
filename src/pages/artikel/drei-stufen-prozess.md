@@ -1,7 +1,8 @@
 ---
 layout: ../../layouts/Post.astro
 title: Wie ich eine Website plane und umsetze
-description: Drei Schritte von der ersten Idee zur veröffentlichten Website.
+metaTitle: In drei Schritten zur eigenen Website
+description: Am Beispiel eines Maschinenverleihs zeige ich, wie ich eine Website plane und teste, vom ersten Entwurf bis zur Reservierung auf dem Handy.
 ---
 
 Bei einem Maschinenverleih will ich wissen, welche Maschine ich für meine Arbeit brauche und ob ich sie am Samstag abholen kann. Genau mit solchen Fragen fange ich ein Webprojekt an.

@@ -14,7 +14,7 @@ const { project, next } = Astro.props;
 const image = project.screenshot ?? project.cover?.image;
 ---
 
-<Layout title={project.title} description={project.description}>
+<Layout title={project.metaTitle} description={project.metaDescription ?? project.description}>
   <article class:list={{ illustrated: image }}>
     <div class="story">
       <a class="link" href="/projekte/">

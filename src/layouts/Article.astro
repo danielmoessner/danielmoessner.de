@@ -3,13 +3,15 @@ import Layout from "./Layout.astro";
 import Icon from "../components/Icon.astro";
 interface ArticleMeta {
   title: string;
+  metaTitle?: string;
   description: string;
 }
 type Props = ArticleMeta | { frontmatter: ArticleMeta };
-const { title, description } = "frontmatter" in Astro.props ? Astro.props.frontmatter : Astro.props;
+const { title, metaTitle, description } =
+  "frontmatter" in Astro.props ? Astro.props.frontmatter : Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={metaTitle ?? title} description={description}>
   <article>
     <a class="link" href="/">
       <Icon name="back" /> Startseite

@@ -23,6 +23,26 @@ test("all internal links, fragments and images resolve in the static build", () 
   }
 });
 
+test("every page in the sitemap has a unique title and description", () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const urls = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.ok(urls.length > 0);
+
+  for (const [, url] of urls) {
+    const path = new URL(url).pathname;
+    const html = read(path.slice(1) + "index.html");
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
+    assert.ok(title && title.includes(cv.name), path + " needs a title with the shared name");
+    assert.ok(description, path + " needs a description");
+    assert.ok(!titles.has(title), path + " repeats a title");
+    assert.ok(!descriptions.has(description), path + " repeats a description");
+    titles.add(title);
+    descriptions.add(description);
+  }
+});
+
 test("the built CV and homepage reflect the shared CV data", () => {
   const decode = (html) => html.replaceAll("&#39;", "'").replaceAll("&amp;", "&");
   const resume = decode(read("cv/index.html"));
