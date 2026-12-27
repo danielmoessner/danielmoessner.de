@@ -93,7 +93,7 @@ import Parrot from "./Parrot.astro";
   }
   @container (min-width: 280px) {
     .city {
-      margin-inline-start: 4px;
+      margin-inline-start: 8px;
     }
   }
   .city :global(svg) {
@@ -191,18 +191,16 @@ import Parrot from "./Parrot.astro";
       width: 13px;
     }
   }
+  @container (max-width: 425px) {
+    .country {
+      display: none;
+    }
+  }
   @container (max-width: 395px) {
     .actions {
       flex-direction: column;
       align-items: flex-start;
     }
-  }
-  @container (max-width: 420px) {
-    .country {
-      display: none;
-    }
-  }
-  @container (max-width: 390px) {
     .name {
       flex-basis: 100%;
     }
