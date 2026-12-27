@@ -1,11 +1,12 @@
 ---
 import Layout from "./Layout.astro";
 import Icon from "../components/Icon.astro";
-interface Props {
+interface ArticleMeta {
   title: string;
   description: string;
 }
-const { title, description } = Astro.props;
+type Props = ArticleMeta | { frontmatter: ArticleMeta };
+const { title, description } = "frontmatter" in Astro.props ? Astro.props.frontmatter : Astro.props;
 ---
 
 <Layout title={title + " – Daniel Mössner"} description={description}>
@@ -39,6 +40,15 @@ const { title, description } = Astro.props;
   .prose :global(h2) {
     font-size: 1.45em;
     margin: 36px 0 16px;
+  }
+  .prose :global(h3) {
+    font-size: 1.1em;
+    margin: 24px 0 12px;
+  }
+  .prose :global(h2),
+  .prose :global(h3) {
+    hyphens: auto;
+    line-height: 1.35;
   }
   .prose :global(p) {
     margin-top: 16px;
