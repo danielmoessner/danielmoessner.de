@@ -1,155 +1,89 @@
-import { CERTIFICATES } from "./_certificates";
-import { REFERENCES } from "./_references";
-
-export const getYearsSince = (dt) => {
-  const birthyear = new Date(dt).getTime();
-  const current = new Date().getTime();
-  const years = (current - birthyear) / 1000 / 60 / 60 / 24 / 365.25;
-  const yearsRounded = Math.floor(years);
-  return yearsRounded;
-};
-
-const numberToWord = (number) => {
-  const words = [
-    "zero",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six",
-    "seven",
-    "eight",
-    "nine",
-  ];
-  return words[number];
-};
-
-// const oldestCommit = "https://github.com/danielmoessner/finance.danielmoessner.de/commit/307a6c7e701e59044a568e8083d2e6f4be03fb1e";
-const programmingStartYear = "2017-01-01";
-
 export const CV = {
   name: "Daniel Mössner",
-  printname: "danielmoessner",
   title: "Full-Stack Engineer",
   location: "Munich, Germany",
   phone: "+49 176 3838 5646",
   email: "kontakt@danielmoessner.de",
-  birthday: "1998-02-02",
   linkedin: "https://www.linkedin.com/in/danielmoessner/",
   github: "https://github.com/danielmoessner",
-  // oneliner: "A swiss army knife kind of Full-Stack Engineer, well versed in Python and Vue, aiming for maintainable code.",
-  oneliner:
-    "Full Stack Engineer - Interested in Software Architecture, DevOps, CI/CD, Python, Typescript, Domain-Driven-Design and aiming for better software faster.",
-  summary: `More than ${numberToWord(
-    getYearsSince(programmingStartYear),
-  )} years of professional experience working with Python in various areas, including data management systems for market research, machinery rental services, government procurement, law clinic case management, and multiple smaller projects. Additionally deep understanding of Typescript, having built numerous frontends from the ground up. Experienced in setting up CI/CD Pipelines with GitHub Actions and automated testing and deployment.`,
+  summary:
+    "I’ve been building web applications since 2017, from machinery rental software to data management systems for market research. I work with Python and TypeScript across the stack and build deployment pipelines with automated tests using GitHub Actions.",
   skills: {
-    Backend: "Python, Django, Flask, FastAPI, JSON",
-    Frontend: "Vue3, Typescript, TailwindCSS, HTMX, JSON",
-    DevOps: "Docker, GitHub Actions, Terraform, AWS, Azure",
-    Architecture: "Domain-Driven-Design, Event-Sourcing, Clean Architecture",
+    Backend: "Python, Django, Flask, FastAPI, NestJS, PostgreSQL",
+    Frontend: "Vue 3, TypeScript, Tailwind CSS, HTMX",
+    DevOps: "Docker, Kubernetes, GitHub Actions, Terraform, AWS, Azure",
+    Architecture: "Domain-driven design, event sourcing, clean architecture",
   },
   steps: [
     {
-      date: "January 2025 - Now (Full-Time)",
+      date: "Joined January 2025 · Full-time",
       company: "Peter Park Systems GmbH",
       job: "Full-Stack Engineer",
       work: [
-        "Working with NestJS, Vue3, Python, PostgreSQL, Redash, Retool, Kubernetes, AWS and TailwindCSS.",
-        "Replaced an old monolithic python application with NestJS microservices.",
-        "Working on increasing the global revenue by leveraging the income from violating parkers.",
+        "Replaced a monolithic Python application with NestJS microservices.",
+        "Worked on revenue from parking violations using Vue, PostgreSQL, Redash and Retool.",
+        "Worked with Kubernetes and AWS to run the services.",
       ],
     },
     {
-      date: "April 2023 - October 2024 (Full-Time)",
-      duration: "1 year 9 months",
+      date: "April 2023 – October 2024 · Full-time",
       company: "FactField GmbH (BurdaVerlag Data Publishing GmbH)",
       job: "Full-Stack Engineer",
       work: [
-        "Worked with Python, Vue3, GitHub Actions, Docker, Django, HTML, JavaScript, TypeScript, Kubernetes, AWS, HTMX, Flask and TailwindCSS.",
-        "Replaced the entire Data Management System with a new platform using Domain-Driven-Design and Event-Sourcing architecture.",
-        "Changed the culture to use Continuous Delivery and built Deployment Pipelines to improve developer throughput.",
-        "Setup the whole infrastructure with Kubernetes and Terraform on AWS.",
-        "Mentored and taught the junior developer.",
-        "Setup Flask Microservices for AI related tasks and web scrapers.",
-        "Built API endpoints for interaction with external services.",
-        "Improved the interfaces between different departments to better research, validate and deliver data.",
-        "(Travelled to America and New Zealand in November and December.)",
+        "Rebuilt the market research data management system with Django and Vue. Used domain-driven design and event sourcing to keep a history of changes.",
+        "Improved how teams researched, validated and delivered data.",
+        "Built Flask services for AI tasks and web scraping, and APIs for external integrations.",
+        "Set up Kubernetes on AWS with Terraform and introduced continuous delivery with GitHub Actions.",
+        "Mentored a junior developer.",
       ],
     },
     {
-      date: "February 2021 - März 2023 (Freelance)",
-      duration: "2 year 2 months",
+      date: "February 2021 – March 2023 · Freelance",
       company: "Law&Orga",
       job: "Full-Stack Engineer & Lead Developer",
       work: [
-        "Worked with Python, Vue3, GitHub Actions, Docker, Django, HTML, JavaScript, TypeScript, Linux, Kubernetes and TailwindCSS.",
-        "Worked as lead developer with four other developers on different features. Among other things, a custom mail server, a matrix chat server and a new encryption structure.",
-        "Set up layered architecture and domain-driven design principles.",
-        "Built a custom API-layer that is replacing Django REST Framework.",
-        "Built a custom use-case layer that hosts all the business functionality and improves testing and logging.",
-        "Worked on asymmetric and symmetric encryption, as the application deals with a lot of sensitive data.",
-        "Set up GitHub Action Pipelines for continuous deployment and automatic testing.",
-        "Rebuilt the old angular frontend in Vue3.",
-        "Open-Source Code can be found on Github: https://github.com/lawandorga.",
+        "Led a team of four other developers working on an open-source case management system for law clinics, including email, Matrix chat and encryption for case data.",
+        "Built a new API layer for Django and separated business logic from the interface to simplify testing and logging.",
+        "Rebuilt the Angular frontend in Vue 3 and automated tests and deployments with GitHub Actions.",
       ],
     },
     {
-      date: "July 2021 - December 2021 (Full-Time), January 2022 - September 2022 (Freelance)",
-      duration: "1 year 3 months",
+      date: "July – December 2021 · Full-time / January – September 2022 · Freelance",
       company: "GovRadar GmbH",
       job: "Full-Stack Engineer",
       work: [
-        "Worked with Python, Vue3, GitHub Actions, Docker, FastAPI, HTML, JavaScript, TypeScript, Linux, Azure and TailwindCSS.",
-        "Wrote various FastAPI backend services.",
-        "Built the Vue3 frontend from the ground up.",
-        "Set up open-telemetry and integrated it with Elastic.",
-        "Set up GitHub Action Pipelines for testing and automated deployment.",
-        "Got their SaaS platform off the ground and saw their first users using it.",
-        "Wrote my Bachelor's Thesis about Testing in Microservice Architectures with Daniel Schiessl (CTO) as supervisor.",
+        "Built the Vue frontend and several FastAPI services for a public procurement platform, from its first prototype to launch.",
+        "Integrated OpenTelemetry with Elastic and set up automated testing and deployment on Azure.",
+        "Wrote my bachelor’s thesis on testing microservices under the supervision of CTO Daniel Schiessl.",
       ],
     },
     {
-      date: "September 2017 - Today (Sole-Proprietor)",
-      duration: "9 years +",
+      date: "Founded September 2017 · Self-employed",
       company: "Tortuga Webdesign",
-      job: "Programmer",
+      job: "Founder & Developer",
       work: [
-        "Worked with HTML, CSS, TailwindCSS, Bootstrap, Django, Gatsby, NextJS, React, Webflow and Wordpress.",
-        "Built various websites for customers from many different areas.",
+        "Designed and built websites, online stores and custom web applications for small businesses and clubs.",
+        "Used Django, Astro, Next.js, Gatsby, Svelte, Webflow, WordPress and Shopware across client projects.",
         "Hired a part-time employee.",
-        "Used different tools, including NextJS, Gatsby, TailwindCSS, Bootstrap, Django, WordPress, Svelte, Webflow, Bare HTML and CSS, and Shopware.",
-        "The portfolio can be found here: https://tortuga-webdesign.de.",
-        "Founded Tortuga Webdesign 2017.",
       ],
     },
     {
-      date: "October 2016 - June 2021 (Part-Time)",
-      duration: "4 years 8 months",
+      date: "October 2016 – June 2021 · Part-time",
       company: "Schätz GmbH",
       job: "Programmer",
       work: [
-        "Worked with Python, Bootstrap, GitHub Actions, Django, HTML, Linux and TailwindCSS.",
-        "Responsible for the technical aspects of the online shop.",
-        "Helped to start a whole new business venture, machinery rental services.",
-        "Designed and developed the website for the new machinery rental business.",
-        "Designed and developed the machinery rental software with which invoices and rental contracts can be written.",
-        "The shop can be found here: https://schaetz-shop.de/.",
-        "The machine rental website can be found here: https://maschinenverleih-schaetz.de/.",
+        "Managed the technical side of the automotive accessories store and helped launch the machinery rental business.",
+        "Designed and developed the rental website and the Django application for reservations, rental contracts and invoicing.",
       ],
     },
     {
-      date: "February 2018 - December 2022",
-      duration: "4 years 10 months",
+      date: "February 2018 – December 2022",
       company: "LMU Munich",
-      job: "B.A.Sc. Computer Science (1.7)",
+      job: "B.Sc. Computer Science (1.7)",
       work: [
-        "Wrote my Bachelor's Thesis about Testing in Microservice Architectures.",
-        "Had all exams completed by February 2021.",
+        "Completed all exams by February 2021.",
+        "Bachelor’s thesis on testing in microservice architectures.",
       ],
     },
   ],
-  certificates: CERTIFICATES,
-  references: REFERENCES,
 };

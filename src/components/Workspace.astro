@@ -1,0 +1,134 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="window">
+  <div class="titlebar">
+    <span class="controls" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    workspace.png
+    <button aria-label="Illustration vergrößern" aria-haspopup="dialog" hidden>
+      <Icon name="expand" size={16} />
+    </button>
+  </div>
+  <div class="scene">
+    <img
+      class="day"
+      src="/images/day.webp"
+      width="1536"
+      height="1024"
+      fetchpriority="high"
+      alt="Pixelgrafik eines Entwicklers am Schreibtisch mit Blick auf die bayerischen Alpen"
+    />
+    <img class="night" src="/images/night.webp" width="1536" height="1024" alt="" />
+  </div>
+</div>
+<dialog aria-label="Mein Arbeitsplatz in Pixelgrafik">
+  <form method="dialog">
+    <button aria-label="Schließen" autofocus>
+      <Icon name="close" />
+    </button>
+  </form>
+  <img alt="Ein Entwickler programmiert mit Blick auf die Alpen." />
+</dialog>
+<script>
+  const zoom = document.querySelector<HTMLButtonElement>(".window button")!;
+  const dialog = document.querySelector("dialog")!;
+  zoom.hidden = false;
+  zoom.addEventListener("click", () => {
+    const scene = document.documentElement.dataset.theme === "dark" ? ".night" : ".day";
+    dialog.querySelector("img")!.src = document.querySelector<HTMLImageElement>(scene)!.src;
+    dialog.showModal();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+<style>
+  .window {
+    position: relative;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 6px 6px var(--ink);
+    margin-right: 6px;
+  }
+  .titlebar {
+    display: flex;
+    padding-left: 13px;
+    align-items: center;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 34px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--ink);
+  }
+  .controls {
+    display: flex;
+    gap: 5px;
+  }
+  i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--muted);
+  }
+  i:first-child {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 34px;
+    margin-left: auto;
+    color: var(--ink);
+  }
+  button:hover {
+    color: #090909;
+    background: var(--orange);
+  }
+  button::after {
+    position: absolute;
+    inset: 35px 0 0;
+    cursor: zoom-in;
+    content: "";
+  }
+  .scene {
+    display: grid;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    grid-area: 1/1;
+  }
+  .night {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  :global([data-theme="dark"]) .night {
+    opacity: 1;
+  }
+  dialog {
+    width: min(94vw, 132vh, 1536px);
+    border: 1px solid var(--ink);
+    margin: auto;
+    padding: 0;
+    background: var(--paper);
+  }
+  dialog::backdrop {
+    background: #000c;
+  }
+  form {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: var(--paper);
+  }
+  form button::after {
+    content: none;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Layout
+  title="Seite nicht gefunden – Daniel Mössner"
+  description="Diese Seite existiert nicht mehr."
+>
+  <section class="graph">
+    <img src="/favicon.svg" alt="" width="96" height="64" />
+    <h1>
+      404<span class="accent">.</span>
+    </h1>
+    <p>Hier ist nur noch die Schildkröte.</p>
+    <a class="button" href="/">
+      <Icon name="back" /> Zur Startseite
+    </a>
+  </section>
+</Layout>
+<style>
+  section {
+    text-align: center;
+    padding: 12vh var(--pad);
+  }
+  img {
+    margin: auto;
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: 80px;
+  }
+  a {
+    margin-top: 32px;
+  }
+</style>

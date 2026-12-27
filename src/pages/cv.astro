@@ -1,72 +1,191 @@
 ---
-import { CV } from "../content/_cv.js";
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import { CV } from "../content/_cv";
 import { cleanLink } from "../utils/link";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>cv-{CV.printname}</title>
-    <link rel="stylesheet" href="/print.css" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/ico" href="/favicon.ico" />
-  </head>
-  <body>
-    <div id="head">
-      <h1>{CV.name} - {CV.title}</h1>
-      <div>
-        Location: <b>{CV.location}</b> - Mobile: <b>{CV.phone}</b> - E-Mail: <b
-          >{CV.email}</b
-        >
-      </div>
-      <div>
-        GitHub: <a href={CV.github}><b>{cleanLink(CV.github)}</b></a> - LinkedIn:
-        <a href={CV.linkedin}><b>{cleanLink(CV.linkedin)}</b></a>
-      </div>
+<Layout title={"Lebenslauf – " + CV.name} description={CV.summary}>
+  <article>
+    <div class="actions">
+      <a class="link" href="/#ueber-mich">
+        <Icon name="back" /> Über mich
+      </a>
+      <button class="button" onclick="window.print()">
+        Drucken / PDF
+      </button>
     </div>
-    <div id="profile">
-      <h2>Professional Profile</h2>
-      <p><i>{CV.oneliner}</i></p>
+    <div lang="en">
+      <h1>
+        {CV.name}
+        <span class="accent">.</span>
+      </h1>
+      <p class="role">
+        {CV.title} · {CV.location}
+      </p>
+      <div class="contact">
+        <a href={"mailto:" + CV.email}>{CV.email}</a>
+        <a href={"tel:" + CV.phone.replaceAll(" ", "")}>{CV.phone}</a>
+        <a href={CV.github}>{cleanLink(CV.github)}</a>
+        <a href={CV.linkedin}>{cleanLink(CV.linkedin)}</a>
+      </div>
+      <h2>Profile</h2>
       <p>{CV.summary}</p>
-    </div>
-    <div id="skills">
       <h2>Skills</h2>
-      <div>
-        {
-          Object.entries(CV.skills).map(([k, v]) => (
-            <p>
-              <b>{k}:</b> {v}
-            </p>
-          ))
-        }
-      </div>
+      {Object.entries(CV.skills).map(([skill, tools]) => (
+        <div class="skill">
+          <strong>{skill}</strong>
+          <p>{tools}</p>
+        </div>
+      ))}
+      <h2>Experience &amp; education</h2>
+      {CV.steps.map((step) => (
+        <section>
+          <h3>{step.company}</h3>
+          <p>{step.job}</p>
+          <small>{step.date}</small>
+          <ul>
+            {step.work.map((task) => (
+              <li>{task}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
-    <div id="career">
-      <h2>Career</h2>
-      {
-        CV.steps.map((s) => (
-          <div>
-            <h3>
-              {s.company} - {s.job}
-            </h3>
-            <small>
-              {s.date} {s.duration && <> | {s.duration}</>}
-            </small>
-
-            <ul>
-              {s.work.map((w) => (
-                <li>{w}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </body>
-</html>
-
+  </article>
+</Layout>
 <style>
-  a {
-    color: black;
+  article {
+    padding: 48px var(--pad) 80px;
+    max-width: 960px;
+    margin: auto;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+  }
+  .actions,
+  .contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .actions {
+    margin-bottom: 42px;
+  }
+  .button {
+    font-size: 13px;
+    padding: 0 12px;
+    min-height: 36px;
+  }
+  .role {
+    margin: 8px 0 16px;
+  }
+  .contact {
+    justify-content: start;
+    gap: 8px 26px;
+    font-size: 14px;
+  }
+  .contact a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  h2 {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin: 44px 0 20px;
+    font-size: 26px;
+  }
+  h3 {
+    margin: 32px 0 8px;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  ul {
+    padding-left: 1.4em;
+    margin-top: 12px;
+    color: var(--text);
+  }
+  li::marker {
+    color: var(--orange);
+  }
+  small {
+    color: var(--muted);
+  }
+  .skill {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    margin-top: 8px;
+  }
+  @media screen and (max-width: 650px) {
+    .skill {
+      grid-template-columns: 1fr;
+    }
+    article {
+      padding-top: 30px;
+      font-size: 14px;
+    }
+  }
+  @media print {
+    :global(header),
+    :global(footer),
+    :global(.skip),
+    .actions,
+    .accent {
+      display: none;
+    }
+    :global(html),
+    :global(body),
+    :global(main.frame) {
+      display: block;
+      min-height: 0;
+      width: auto;
+      color: black;
+      background: white;
+      border: 0;
+      color-scheme: light;
+    }
+    article {
+      padding: 0;
+      font:
+        10.5pt/1.35 Arial,
+        sans-serif;
+      letter-spacing: normal;
+    }
+    section {
+      break-inside: avoid;
+    }
+    p,
+    small,
+    ul,
+    li::marker {
+      color: black;
+    }
+    h1 {
+      font-size: 23pt;
+    }
+    h2 {
+      margin: 14pt 0 6pt;
+      padding-bottom: 4pt;
+      font-size: 16pt;
+      break-after: avoid;
+    }
+    h3 {
+      margin: 10pt 0 2pt;
+      font-size: 13pt;
+    }
+    .role,
+    .contact,
+    ul,
+    .skill {
+      margin: 4pt 0;
+    }
+    .skill {
+      grid-template-columns: 100pt 1fr;
+    }
+    .contact {
+      font-size: 9pt;
+      gap: 4pt 12pt;
+    }
   }
 </style>

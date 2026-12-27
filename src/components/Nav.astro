@@ -1,20 +1,236 @@
 ---
-
+import Icon from "./Icon.astro";
 ---
 
 <header>
-  <section>
-    <center>
-      <code>danielmoessner</code>
-      <p></p>
-    </center>
-    <nav>
-      <ul>
-        <li><a href="/">Start</a></li>
-        <li><a href="/ueber-mich">Über Mich</a></li>
-        <li><a href="/projekte">Projekte</a></li>
-        <li><a href="/kontakt">Kontakt</a></li>
-      </ul>
+  <div class="frame bar">
+    <a href="/" class="brand" aria-label="danielmoessner_ – Startseite">
+      <img src="/favicon.svg" width="36" height="24" alt="" />
+      <span>
+        danielmoessner<span class="accent">_</span>
+      </span>
+    </a>
+    <button class="menu" aria-label="Menü" aria-expanded="false" aria-controls="navigation" hidden>
+      <Icon name="menu" />
+      <Icon name="close" />
+    </button>
+    <nav id="navigation" aria-label="Hauptnavigation">
+      <a href={Astro.url.pathname === "/" ? "#projekte" : "/projekte/"}>Projekte</a>
+      <a href="/#ueber-mich">Über mich</a>
+      <a href="/cv/" target="_blank" rel="noopener">
+        Lebenslauf <Icon name="diagonal" size={14} />
+      </a>
     </nav>
-  </section>
+    <div class="theme" role="group" aria-label="Farbschema" hidden>
+      <button data-mode="light" aria-label="Helles Design" title="Helles Design">
+        <Icon name="sun" size={17} />
+      </button>
+      <button data-mode="dark" aria-label="Dunkles Design" title="Dunkles Design">
+        <Icon name="moon" size={17} />
+      </button>
+    </div>
+    <a class="button contact" href="/#kontakt" aria-label="Kontakt">
+      <span>Kontakt</span> <Icon name="diagonal" size={16} />
+    </a>
+  </div>
 </header>
+<script>
+  const theme = document.querySelector<HTMLElement>(".theme")!;
+  const buttons = theme.querySelectorAll("button");
+  const setMode = (mode: string) => {
+    document.documentElement.dataset.theme = mode;
+    buttons.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode)),
+    );
+  };
+  setMode(document.documentElement.dataset.theme || "light");
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const mode = button.dataset.mode!;
+      setMode(mode);
+      try {
+        localStorage.setItem("theme", mode);
+      } catch {}
+    }),
+  );
+  theme.hidden = false;
+
+  const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+  const nav = document.getElementById("navigation")!;
+  function toggle(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("collapsed", !open);
+  }
+  menu.hidden = false;
+  toggle(false);
+  menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", () => toggle(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      toggle(false);
+      menu.focus();
+    }
+  });
+</script>
+<style>
+  header {
+    border-bottom: 1px solid var(--line);
+  }
+  .bar,
+  nav,
+  nav a,
+  .brand,
+  .theme,
+  button {
+    display: flex;
+    align-items: center;
+  }
+  .bar {
+    min-height: 78px;
+    padding: 0 var(--pad);
+    gap: 24px;
+    font-size: 14px;
+  }
+  .brand {
+    margin-right: auto;
+    gap: 12px;
+    font-weight: 750;
+    font-size: 19px;
+    letter-spacing: -0.055em;
+  }
+  .brand:hover img {
+    animation: hop 0.4s steps(5);
+  }
+  @keyframes hop {
+    45% {
+      transform: translateY(-6px) rotate(-8deg);
+    }
+    75% {
+      transform: translateY(-2px);
+    }
+  }
+  :global([data-theme="dark"]) .brand img {
+    filter: drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white)
+      drop-shadow(0 -1px white);
+  }
+  nav {
+    gap: clamp(20px, 2.5vw, 36px);
+    margin-right: 14px;
+  }
+  nav a {
+    gap: 5px;
+    padding-block: 10px;
+  }
+  nav a:hover {
+    text-decoration: underline var(--orange) 2px;
+    text-underline-offset: 6px;
+  }
+  .theme {
+    border: 1px solid var(--line);
+  }
+  button {
+    width: 35px;
+    height: 32px;
+    justify-content: center;
+  }
+  button:hover {
+    background: var(--line);
+  }
+  button[aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .contact {
+    padding: 0 16px;
+    min-height: 36px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .menu,
+  .menu[aria-expanded="false"] :global(svg:last-child),
+  .menu[aria-expanded="true"] :global(svg:first-child) {
+    display: none;
+  }
+  @media (max-width: 930px) {
+    .bar {
+      gap: 16px;
+    }
+    nav {
+      gap: 16px;
+      margin-right: 0;
+    }
+  }
+  @media (max-width: 810px) {
+    .bar {
+      flex-wrap: wrap;
+      min-height: 66px;
+      padding-block: 14px;
+      gap: 12px;
+    }
+    .menu {
+      display: flex;
+      width: 30px;
+      order: 3;
+    }
+    nav {
+      order: 4;
+      width: 100%;
+      justify-content: space-between;
+      font-size: 13px;
+      gap: 5px;
+    }
+    nav.collapsed {
+      display: none;
+    }
+    .brand {
+      gap: 8px;
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 570px) {
+    .brand img {
+      width: 30px;
+    }
+    .brand {
+      font-size: clamp(14px, 4.35vw, 17px);
+    }
+    .contact {
+      padding: 0 10px;
+      min-height: 32px;
+      font-size: 13px;
+      gap: 5px;
+    }
+    .theme button[aria-pressed="true"] {
+      display: none;
+    }
+    .bar {
+      gap: 8px;
+    }
+    .theme button {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  @media (max-width: 450px) {
+    .contact :global(svg) {
+      display: none;
+    }
+    .bar {
+      gap: 5px;
+    }
+    .brand {
+      gap: 5px;
+    }
+  }
+  @media (max-width: 370px) {
+    .contact {
+      padding: 0 8px;
+    }
+    .contact span {
+      display: none;
+    }
+    .contact :global(svg) {
+      display: block;
+    }
+  }
+</style>

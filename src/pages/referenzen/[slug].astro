@@ -1,0 +1,139 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { projects } from "../../content/projects";
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const image = project.screenshot ?? project.cover?.image;
+---
+
+<Layout title={project.title + " – Daniel Mössner"} description={project.description}>
+  <article class:list={{ illustrated: image }}>
+    <div class="story">
+      <a class="link" href="/projekte/">
+        <Icon name="back" /> Alle Projekte
+      </a>
+      <div class="label">
+        {project.kind} / {project.year}
+      </div>
+      <h1>
+        {project.title}
+        <span class="accent">.</span>
+      </h1>
+      <p>{project.description}</p>
+      <p class="tags">{project.tags.join(" · ")}</p>
+      {project.url && (
+        <a class="button" href={project.url}>
+          Website besuchen <Icon name="diagonal" />
+        </a>
+      )}
+    </div>
+    {image && (
+      <figure>
+        <figcaption class="label">
+          {project.screenshot ? "Screenshot" : "Illustration"} / {project.title}
+        </figcaption>
+        <img src={image} alt={project.screenshot ? "Projektansicht – " + project.title : ""} />
+      </figure>
+    )}
+  </article>
+  <div class="divider">
+    <a class="link" href="/projekte/">
+      <Icon name="back" /> Alle Projekte
+    </a>
+    <a class="link" href={`/referenzen/${next.slug}/`}>
+      {next.title} <Icon name="arrow" />
+    </a>
+  </div>
+</Layout>
+<style>
+  article {
+    padding: 64px var(--pad) 88px;
+  }
+  .illustrated {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+    gap: 5%;
+  }
+  .story {
+    max-width: 720px;
+    position: sticky;
+    top: 40px;
+  }
+  .label {
+    margin: 56px 0 16px;
+  }
+  h1 {
+    margin-bottom: 26px;
+    font-size: clamp(32px, 3.3vw, 48px);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .tags {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .button {
+    margin-top: 32px;
+  }
+  figure {
+    border: 1px solid var(--ink);
+    box-shadow: 5px 5px var(--ink);
+  }
+  figcaption.label {
+    padding: 8px 14px;
+    margin: 0;
+    border-bottom: 1px solid var(--ink);
+    background: var(--surface);
+  }
+  img {
+    width: 100%;
+  }
+  .divider {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px var(--pad);
+  }
+  .divider a:last-child {
+    text-align: right;
+  }
+  @media (max-width: 900px), (max-height: 740px) {
+    .story {
+      position: static;
+    }
+  }
+  @media (max-width: 900px) {
+    article {
+      padding-block: 38px;
+    }
+    .illustrated {
+      display: block;
+    }
+    figure {
+      margin: 38px 6px 6px 0;
+    }
+    .label {
+      margin-top: 38px;
+    }
+    p {
+      font-size: 15px;
+    }
+    .divider {
+      align-items: start;
+      flex-direction: column-reverse;
+    }
+    .divider a:last-child {
+      text-align: left;
+    }
+  }
+</style>

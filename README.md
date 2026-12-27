@@ -1,54 +1,19 @@
-# Astro Starter Kit: Basics
+# Daniel Mössner
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal website and project archive, built with Astro and deployed as a static site on Netlify.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Local development
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use Node 24 and run `npm ci`. Start the site with `npm run dev` at [localhost:4888](http://localhost:4888).
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+- `npm test` builds the site and checks internal links, assets, project listings and redirects.
+- `npm run preview` serves the production build.
 
-## 🚀 Project Structure
+## Editing the site
 
-Inside of your Astro project, you'll see the following folders and files:
+- Edit the archive in `src/content/projects.ts`. Preserve existing slugs for links from Tortuga Webdesign. Entries with a cover appear on the homepage in archive order.
+- Place original project screenshots in `public/images/projects/` as WebP files. The full screenshots load only on project pages.
+- Contact and CV details live in `src/content/_cv.js`. The English CV has a print layout for saving as PDF.
+- Articles live in `src/pages/artikel/`. The guide in `public/hilfestellungen/` keeps its original download path.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Netlify publishes `dist/`. The build uses Netlify’s `URL` for the sitemap and canonical links and falls back to the original personal site URL locally. Existing paths from both sites are mapped in `astro.config.mjs`.

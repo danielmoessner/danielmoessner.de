@@ -1,0 +1,149 @@
+---
+import { CERTIFICATES } from "../content/_certificates";
+import Icon from "./Icon.astro";
+---
+
+<section class="divider" id="ueber-mich">
+  <div class="portrait graph">
+    <img
+      src="/images/daniel-moessner.png"
+      width="500"
+      height="500"
+      loading="lazy"
+      alt="Daniel Mössner"
+    />
+  </div>
+  <div>
+    <h2>
+      <span class="label">[02]</span> Über mich
+    </h2>
+    <p>
+      2017 habe ich Tortuga Webdesign gegründet. Eines meiner ersten Projekte war eine Website für
+      einen Bautrocknerverleih. Bald brauchte das Team auch eine Möglichkeit, Maschinen zu
+      reservieren, Verträge zu schreiben und Rechnungen zu stellen. Also habe ich die Software dafür
+      gebaut.
+    </p>
+    <p>
+      Genau da wird es für mich spannend. Ich schaue mir an, wie Menschen arbeiten, und entwickle
+      mit ihnen die Werkzeuge, die ihnen fehlen. Am häufigsten arbeite ich mit Python, TypeScript
+      und Vue.
+    </p>
+    <div class="links">
+      <a class="link" href="/cv/">
+        Lebenslauf <Icon name="arrow" />
+      </a>
+      <details>
+        <summary>Zertifikate</summary>
+        <ul>
+          {CERTIFICATES.map((c) => (
+            <li>
+              <a href={c.pdf}>
+                {c.name} <small>PDF ↗</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(210px, 30%) 1fr;
+    gap: 8%;
+    padding: 72px var(--pad);
+    align-items: start;
+  }
+  .portrait {
+    border: 1px solid var(--ink);
+    box-shadow: 5px 5px var(--orange);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(1);
+    transition: filter 0.25s;
+  }
+  .portrait:hover img {
+    filter: none;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  h2 .label {
+    font-weight: 500;
+  }
+  p {
+    margin-top: 20px;
+    font-size: 15px;
+    max-width: 70ch;
+  }
+  .links {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  summary {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    font-size: 19px;
+    line-height: 1;
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  details {
+    flex: 1;
+    min-width: 130px;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  li a {
+    padding-block: 9px;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  small {
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  li a:hover,
+  summary:hover {
+    text-decoration: underline var(--orange);
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: 1fr;
+      padding-block: 44px;
+      gap: 32px;
+    }
+    .portrait {
+      width: 156px;
+    }
+    p {
+      font-size: 14px;
+    }
+  }
+</style>
