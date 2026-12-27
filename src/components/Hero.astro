@@ -1,7 +1,7 @@
 ---
 import CV from "../content/cv.json";
 import Icon from "./Icon.astro";
-import Workspace from "./Workspace.astro";
+import Parrot from "./Parrot.astro";
 ---
 
 <section class="hero">
@@ -11,51 +11,26 @@ import Workspace from "./Workspace.astro";
       <Icon name="pin" size={16} /> München, DE
       <time hidden></time>
     </div>
-    <!-- prettier-ignore -->
     <h1>
-      Servus, ich bin
+      Wiederholen kann
       <br />
-      {CV.name}<span class="accent">.</span>
+      sich der Papagei<span class="accent">.</span>
     </h1>
     <p>
-      Als Full-Stack-Entwickler gestalte ich seit 2017 Websites und entwickle individuelle Software
-      für Unternehmen und Vereine.
+      Welche Frage beantwortest du heute zum fünften Mal? Was tippst du schon wieder ab? Ich bin{" "}
+      <span>{CV.name}</span>. Ich baue Websites, die Auskunft geben, und Software, die deinem Team
+      Routinearbeit abnimmt.
     </p>
     <div class="actions">
-      <a class="button" href="#projekte">
-        Projekte ansehen <Icon name="down" />
+      <a class="button" href="#kontakt">
+        Das wiederhole ich ständig <Icon name="arrow" />
       </a>
-      <a class="link" href={CV.github}>
-        GitHub <Icon name="diagonal" size={15} />
-      </a>
-      <a class="link" href={CV.linkedin}>
-        LinkedIn <Icon name="diagonal" size={15} />
+      <a class="link" href="#projekte">
+        Projekte ansehen <Icon name="down" size={16} />
       </a>
     </div>
   </div>
-  <div class="art">
-    <svg
-      class="track"
-      viewBox="0 0 540 500"
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle stroke="var(--line)" cx="468" cy="93" r="115" />
-      <circle stroke="var(--line)" cx="468" cy="93" r="74" stroke-dasharray="3 5" />
-      <path d="M-25 26h12m-6-6v12M522 467h12m-6-6v12" stroke="currentColor" />
-      <path
-        d="M30 69 136 25 245 46 359 15 426 68M-46 474 59 451 181 480 296 452 402 475 477 431"
-        stroke="currentColor"
-        stroke-dasharray="3 5"
-      />
-      <g fill="var(--paper)" stroke="var(--muted)">
-        <path d="M132 21h8v8h-8zM355 11h8v8h-8zM-50 470h8v8h-8zM55 447h8v8h-8zM177 476h8v8h-8zM398 471h8v8h-8z" />
-        <path fill="var(--orange)" stroke="var(--ink)" d="M241 42h8v8h-8zM292 448h8v8h-8z" />
-      </g>
-    </svg>
-    <Workspace />
-  </div>
+  <Parrot />
 </section>
 <script>
   const clock = document.querySelector("time")!;
@@ -76,9 +51,9 @@ import Workspace from "./Workspace.astro";
     display: grid;
     align-items: center;
     isolation: isolate;
-    grid-template-columns: 1.07fr 1fr;
+    grid-template-columns: 1.16fr 1fr;
     gap: 3%;
-    padding: clamp(80px, 7.3vw, 104px) var(--pad);
+    padding: clamp(56px, 5.7vw, 80px) var(--pad);
     overflow: hidden;
   }
   .graph {
@@ -87,16 +62,8 @@ import Workspace from "./Workspace.astro";
     z-index: -1;
     mask-image: linear-gradient(90deg, transparent 12%, #0002 32%, black 70%);
   }
-  .art {
-    position: relative;
-  }
-  .track {
-    position: absolute;
-    width: 100%;
-    height: 136%;
-    top: -18%;
-    overflow: visible;
-    color: var(--muted);
+  .intro {
+    container-type: inline-size;
   }
   .location {
     display: flex;
@@ -115,18 +82,22 @@ import Workspace from "./Workspace.astro";
   }
   h1 {
     margin: 22px 0;
-    font-size: min(4.85vw, 67px);
+    font-size: min(10.5cqw, 61px);
     line-height: 1.07;
     letter-spacing: -0.055em;
-    white-space: nowrap;
   }
   p {
     max-width: 50ch;
+    text-wrap: pretty;
     font-size: clamp(15px, 1.24vw, 17px);
     line-height: 1.65;
   }
+  p span {
+    white-space: nowrap;
+  }
   .actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: clamp(20px, 2.1vw, 32px);
     margin-top: 34px;
@@ -135,7 +106,7 @@ import Workspace from "./Workspace.astro";
     gap: 5px;
     font-weight: 500;
   }
-  @media (max-width: 1020px) and (min-width: 811px) {
+  @container (max-width: 510px) {
     .actions {
       gap: 16px;
     }
@@ -147,9 +118,6 @@ import Workspace from "./Workspace.astro";
     .link {
       font-size: 13px;
     }
-    .hero {
-      padding-block: 62px;
-    }
     h1 {
       margin-block: 16px;
     }
@@ -157,26 +125,17 @@ import Workspace from "./Workspace.astro";
   @media (max-width: 810px) {
     .hero {
       grid-template-columns: 100%;
-      gap: 62px;
-      padding: 55px var(--pad) 62px;
-    }
-    .intro,
-    .art {
-      width: min(100%, 560px);
-      margin-inline: auto;
+      gap: 42px;
+      padding-block: 46px;
     }
     .intro {
-      container-type: inline-size;
-    }
-    .track {
-      height: 127%;
-      top: -13.5%;
+      width: min(100%, 560px);
+      margin-inline: auto;
     }
     .graph {
       mask-image: linear-gradient(0deg, black 10%, transparent 65%);
     }
     h1 {
-      font-size: min(12cqw, 64px);
       margin-block: 18px;
     }
     p {
@@ -187,18 +146,12 @@ import Workspace from "./Workspace.astro";
     }
   }
   @media (max-width: 500px) {
-    .track {
-      height: 130%;
-      top: -15%;
-    }
     .hero {
-      gap: 48px;
-      padding-block: 42px 46px;
+      gap: 34px;
+      padding-block: 36px;
     }
-    .actions {
-      justify-content: space-between;
-      gap: 6px;
-    }
+  }
+  @container (max-width: 460px) {
     .button {
       padding: 0 12px;
       min-height: 43px;
@@ -213,14 +166,10 @@ import Workspace from "./Workspace.astro";
       width: 13px;
     }
   }
-  @media (max-width: 365px) {
+  @container (max-width: 395px) {
     .actions {
-      flex-wrap: wrap;
-      justify-content: start;
-      gap: 15px 25px;
-    }
-    .button {
-      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>

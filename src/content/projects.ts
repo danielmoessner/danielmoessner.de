@@ -24,7 +24,11 @@ export const projects: Project[] = [
   },
   {
     slug: "lodge2713",
-    cover: { image: "/images/lodge.webp", caption: "Mehrsprachige Website mit Direktbuchung" },
+    cover: {
+      image: "/images/lodge.webp",
+      caption:
+        "Gäste finden Antworten in ihrer Sprache und können auch nach Feierabend direkt buchen.",
+    },
     title: "Lodge 2713",
     year: 2025,
     kind: "Website",
@@ -112,7 +116,10 @@ export const projects: Project[] = [
   },
   {
     slug: "gerber-logistik",
-    cover: { image: "/images/logistics.webp", caption: "Disposition und Tourenplanung" },
+    cover: {
+      image: "/images/logistics.webp",
+      caption: "Ändert die Disposition eine Tour, sehen alle sofort den neuen Plan.",
+    },
     title: "Gerber Logistik",
     year: 2023,
     kind: "Software",
@@ -258,7 +265,11 @@ export const projects: Project[] = [
   },
   {
     slug: "vfr-garching-trainingsdatenbank",
-    cover: { image: "/images/football.webp", caption: "Trainingsgenerator für Jugendtrainer" },
+    cover: {
+      image: "/images/football.webp",
+      caption:
+        "Die Jugendtrainer können für jede Trainingseinheit auf über 150 Übungen zurückgreifen.",
+    },
     title: "VfR Garching",
     year: 2021,
     kind: "Software",

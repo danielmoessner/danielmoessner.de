@@ -1,31 +1,32 @@
 ---
 import { CERTIFICATES } from "../content/_certificates";
+import CV from "../content/cv.json";
 import Icon from "./Icon.astro";
 ---
 
 <section class="divider" id="ueber-mich">
   <div class="portrait graph">
-    <img
-      src="/images/daniel-moessner.png"
-      width="500"
-      height="500"
-      loading="lazy"
-      alt="Daniel Mössner"
-    />
+    <img src="/images/daniel-moessner.png" width="500" height="500" loading="lazy" alt={CV.name} />
   </div>
   <div>
     <h2>
-      <span class="label">[02]</span> Über mich
+      <span class="label">[02]</span> So arbeite ich
     </h2>
     <p>
-      2017 habe ich Tortuga Webdesign gegründet. Eines meiner ersten Projekte war eine Website für
-      einen Bautrocknerverleih. Bald brauchte das Team auch eine Möglichkeit, Maschinen zu
-      reservieren, Verträge zu schreiben und Rechnungen zu stellen. Also habe ich die Software dafür
-      gebaut.
+      „Kannst du mal kurz …?“ Meistens dauert es wirklich nur eine Minute. Bis du wieder in deiner
+      Arbeit drin bist, dauert es deutlich länger.
     </p>
     <p>
-      Genau da wird es für mich spannend. Ich schaue mir an, wie Menschen arbeiten, und entwickle
-      mit ihnen die Werkzeuge, die ihnen fehlen.
+      2017 habe ich Tortuga Webdesign gegründet. Seitdem entwickle ich Websites und Software für
+      Unternehmen und Vereine. Dabei schaue ich mir zuerst an, wo eine Information entsteht und wer
+      sie später braucht.
+    </p>
+    <p>
+      Bei <a href="/referenzen/gerber-logistik/">Gerber Logistik</a> sieht das ganze Team, wenn sich
+      eine Tour ändert. Bei <a href="/referenzen/factfield/">FactField</a> lässt sich jede Änderung
+      an einem Datensatz nachvollziehen. Und bei{" "}
+      <a href="/referenzen/byb-formular/">Bavaria Yacht Charter</a>
+      kann das Team neue Formulare selbst zusammenstellen.
     </p>
     <div class="links">
       <a class="link" href="/cv/">
@@ -39,6 +40,12 @@ import Icon from "./Icon.astro";
         aria-label="Drucken / PDF (neuer Tab)"
       >
         Drucken / PDF <Icon name="print" size={16} />
+      </a>
+      <a class="link" href={CV.github}>
+        GitHub <Icon name="diagonal" size={15} />
+      </a>
+      <a class="link" href={CV.linkedin}>
+        LinkedIn <Icon name="diagonal" size={15} />
       </a>
       <details>
         <summary>
@@ -90,16 +97,26 @@ import Icon from "./Icon.astro";
     margin-top: 20px;
     font-size: 15px;
     max-width: 70ch;
+    text-wrap: pretty;
+  }
+  p a {
+    color: var(--ink);
+    text-decoration: underline var(--orange);
+    text-underline-offset: 4px;
+  }
+  p a:hover {
+    text-decoration-thickness: 2px;
   }
   .links {
     display: flex;
     align-items: baseline;
-    gap: 24px;
+    gap: 12px 24px;
     margin-top: 24px;
     flex-wrap: wrap;
   }
   summary {
     display: flex;
+    width: fit-content;
     gap: 10px;
     align-items: center;
     font-size: 14px;
@@ -119,7 +136,7 @@ import Icon from "./Icon.astro";
   }
   details {
     flex: 1;
-    min-width: 130px;
+    min-width: min(100%, 280px);
   }
   ul {
     padding: 0;

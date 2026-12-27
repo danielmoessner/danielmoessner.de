@@ -4,11 +4,14 @@ import Icon from "./Icon.astro";
 ---
 
 <section id="kontakt" class="divider graph">
-  <div class="label">[03] Kontakt</div>
+  <div class="label">[04] Kontakt</div>
   <h2>
-    Schreib mir<span class="accent">.</span>
+    Was wiederholst du ständig<span class="accent">?</span>
   </h2>
-  <p>Erzähl mir von deinem Projekt oder sag einfach Servus.</p>
+  <p>
+    Fang einfach mit „Ich muss immer wieder …“ an. Ein Beispiel reicht. Ich melde mich mit einer
+    Idee, wie du dir die Arbeit sparen kannst.
+  </p>
   <div class="email">
     <a class="button" href={"mailto:" + CV.email}>
       {CV.email} <Icon name="diagonal" />
@@ -47,8 +50,13 @@ import Icon from "./Icon.astro";
     text-align: center;
   }
   h2 {
-    font-size: clamp(36px, 5vw, 64px);
+    font-size: clamp(28px, 4vw, 52px);
     margin-block: 16px;
+  }
+  p {
+    max-width: 54ch;
+    margin-inline: auto;
+    text-wrap: balance;
   }
   .email {
     display: flex;
