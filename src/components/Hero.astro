@@ -7,9 +7,13 @@ import Parrot from "./Parrot.astro";
 <section class="hero">
   <div class="graph" aria-hidden="true"></div>
   <div class="intro">
-    <div class="location label">
-      <span>{CV.name}</span>
-      <Icon name="pin" size={16} /> München, DE
+    <div class="location">
+      <span class="name">{CV.name}</span>
+      <span class="focus">Software &amp; Automatisierung</span>
+      <span class="city">
+        <Icon name="pin" size={15} />
+        München<span class="country">, DE</span>
+      </span>
       <time hidden></time>
     </div>
     <h1>
@@ -19,8 +23,8 @@ import Parrot from "./Parrot.astro";
     </h1>
     <p>
       In vielen Unternehmen und Vereinen geht wertvolle Zeit für wiederkehrende Aufgaben verloren.
-      Ich entwickle Websites und Software, die Menschen diese Arbeit abnehmen, damit am Ende des
-      Tages mehr vom Tag übrig bleibt.
+      Ich entwickle Software und automatisiere Abläufe, damit am Ende des Tages mehr vom Tag übrig
+      bleibt.
     </p>
     <div class="actions">
       <a class="button" href="#kontakt">
@@ -69,26 +73,32 @@ import Parrot from "./Parrot.astro";
   .location {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: clamp(12px, 2.2cqw, 13px);
     font-weight: 500;
+    white-space: nowrap;
   }
-  .location span {
+  .name {
+    font-weight: 700;
+  }
+  .focus::before {
+    content: "·";
     margin-right: 10px;
-    color: var(--ink);
-    text-transform: none;
-    letter-spacing: normal;
-    font-weight: 600;
-    font-size: 14px;
+    color: var(--muted);
   }
-  .location :global(svg) {
+  .city,
+  time {
+    color: var(--muted);
+  }
+  .city :global(svg) {
+    vertical-align: -0.2em;
     color: var(--orange);
     stroke-width: 2.4;
   }
   time::before {
     content: "/";
-    margin-inline: 5px 13px;
-    color: var(--muted);
+    margin-right: 10px;
   }
   h1 {
     margin: 22px 0;
@@ -114,6 +124,9 @@ import Parrot from "./Parrot.astro";
     font-weight: 500;
   }
   @container (max-width: 510px) {
+    time {
+      display: none;
+    }
     .actions {
       gap: 16px;
     }
@@ -179,9 +192,17 @@ import Parrot from "./Parrot.astro";
       align-items: flex-start;
     }
   }
-  @container (max-width: 340px) {
-    .location span {
-      width: 100%;
+  @container (max-width: 420px) {
+    .country {
+      display: none;
+    }
+  }
+  @container (max-width: 390px) {
+    .name {
+      flex-basis: 100%;
+    }
+    .focus::before {
+      display: none;
     }
   }
 </style>
