@@ -71,7 +71,9 @@ const career = Object.values(CV.history).flat();
         ))}
       </div>
     </main>
-    <slot />
+    <script is:inline>
+      window.addEventListener("load", () => window.print(), { once: true });
+    </script>
   </body>
 </html>
 

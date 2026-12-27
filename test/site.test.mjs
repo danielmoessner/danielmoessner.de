@@ -48,15 +48,16 @@ test("the built CV and homepage reflect the shared CV data", () => {
   }
 });
 
-test("the homepage links only to the reading version of the CV", () => {
+test("the profile opens the CV in a new tab and both CV routes prompt for printing", () => {
   const resume = read("cv/index.html");
   const print = read("cv/print/index.html");
   const homepage = read("index.html");
-  assert.match(homepage, /href="\/cv\/"/);
-  assert.doesNotMatch(homepage, /\/cv\/print|Drucken \/ PDF/);
-  assert.doesNotMatch(resume, /window\.print\(/);
-  assert.match(print, /window\.print\(/);
+  const profile = homepage.match(/<section\b[^>]*id="ueber-mich"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert.equal(homepage.match(/href="\/cv\/"/g)?.length, 1);
+  assert.match(profile, /href="\/cv\/"[^>]*target="_blank"[^>]*rel="noopener"/);
+  assert.doesNotMatch(homepage, /\/cv\/print|Drucken \/ PDF|window\.print\(/);
   for (const page of [resume, print]) {
+    assert.equal(page.match(/window\.print\(/g)?.length, 1);
     assert.match(page, /href="\/print\.css"/);
     assert.doesNotMatch(page, /<nav\b|<footer\b|Drucken \/ PDF/);
     const headings = [...page.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((match) => match[1]);

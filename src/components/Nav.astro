@@ -17,9 +17,6 @@ import Icon from "./Icon.astro";
     <nav id="navigation" aria-label="Hauptnavigation">
       <a href={Astro.url.pathname === "/" ? "#projekte" : "/projekte/"}>Projekte</a>
       <a href="/#ueber-mich">Über mich</a>
-      <a href="/cv/" target="_blank" rel="noopener">
-        Lebenslauf <Icon name="diagonal" size={14} />
-      </a>
     </nav>
     <div class="theme" role="group" aria-label="Farbschema" hidden>
       <button data-mode="light" aria-label="Helles Design" title="Helles Design">
