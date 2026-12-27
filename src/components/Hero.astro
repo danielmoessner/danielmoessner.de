@@ -8,6 +8,7 @@ import Parrot from "./Parrot.astro";
   <div class="graph" aria-hidden="true"></div>
   <div class="intro">
     <div class="location label">
+      <span>{CV.name}</span>
       <Icon name="pin" size={16} /> München, DE
       <time hidden></time>
     </div>
@@ -17,9 +18,9 @@ import Parrot from "./Parrot.astro";
       sich der Papagei<span class="accent">.</span>
     </h1>
     <p>
-      Welche Frage beantwortest du heute zum fünften Mal? Was tippst du schon wieder ab? Ich bin{" "}
-      <span>{CV.name}</span>. Ich baue Websites, die Auskunft geben, und Software, die deinem Team
-      Routinearbeit abnimmt.
+      In vielen Unternehmen und Vereinen geht wertvolle Zeit für wiederkehrende Aufgaben verloren.
+      Ich entwickle Websites und Software, die Menschen diese Arbeit abnehmen, damit am Ende des
+      Tages mehr vom Tag übrig bleibt.
     </p>
     <div class="actions">
       <a class="button" href="#kontakt">
@@ -67,9 +68,18 @@ import Parrot from "./Parrot.astro";
   }
   .location {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-weight: 500;
+  }
+  .location span {
+    margin-right: 10px;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 600;
+    font-size: 14px;
   }
   .location :global(svg) {
     color: var(--orange);
@@ -91,9 +101,6 @@ import Parrot from "./Parrot.astro";
     text-wrap: pretty;
     font-size: clamp(15px, 1.24vw, 17px);
     line-height: 1.65;
-  }
-  p span {
-    white-space: nowrap;
   }
   .actions {
     display: flex;
@@ -170,6 +177,11 @@ import Parrot from "./Parrot.astro";
     .actions {
       flex-direction: column;
       align-items: flex-start;
+    }
+  }
+  @container (max-width: 340px) {
+    .location span {
+      width: 100%;
     }
   }
 </style>

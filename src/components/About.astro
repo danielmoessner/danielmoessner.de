@@ -1,5 +1,4 @@
 ---
-import { CERTIFICATES } from "../content/_certificates";
 import CV from "../content/cv.json";
 import Icon from "./Icon.astro";
 ---
@@ -32,26 +31,12 @@ import Icon from "./Icon.astro";
       <a class="link" href="/cv/">
         Lebenslauf <Icon name="arrow" />
       </a>
-      <a class="link" href={CV.github}>
+      <a class="link" href={CV.github} target="_blank" rel="noopener noreferrer">
         GitHub <Icon name="diagonal" size={15} />
       </a>
-      <a class="link" href={CV.linkedin}>
+      <a class="link" href={CV.linkedin} target="_blank" rel="noopener noreferrer">
         LinkedIn <Icon name="diagonal" size={15} />
       </a>
-      <details>
-        <summary>
-          <span>Zertifikate</span>
-        </summary>
-        <ul>
-          {CERTIFICATES.map((c) => (
-            <li>
-              <a href={c.pdf}>
-                {c.name} <small>PDF ↗</small>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
     </div>
   </div>
 </section>
@@ -104,52 +89,6 @@ import Icon from "./Icon.astro";
     gap: 12px 24px;
     margin-top: 24px;
     flex-wrap: wrap;
-  }
-  summary {
-    display: flex;
-    width: fit-content;
-    gap: 10px;
-    align-items: center;
-    font-size: 14px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary::after {
-    content: "+";
-    font-size: 19px;
-    line-height: 1;
-  }
-  details[open] summary::after {
-    content: "−";
-  }
-  details {
-    flex: 1;
-    min-width: min(100%, 280px);
-  }
-  ul {
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-    margin-top: 12px;
-  }
-  li a {
-    padding-block: 9px;
-    display: flex;
-    gap: 12px;
-    justify-content: space-between;
-    border-top: 1px solid var(--line);
-  }
-  small {
-    white-space: nowrap;
-    color: var(--muted);
-  }
-  li a:hover,
-  summary:hover > span {
-    text-decoration: underline var(--orange);
-    text-underline-offset: 4px;
   }
   @media (max-width: 760px) {
     section {
