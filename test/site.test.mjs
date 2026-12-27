@@ -24,35 +24,47 @@ test("all internal links, fragments and images resolve in the static build", () 
 });
 
 test("the built CV and homepage reflect the shared CV data", () => {
-  const resume = read("cv/index.html").replaceAll("&amp;", "&");
-  const homepage = read("index.html").replaceAll("&amp;", "&");
+  const decode = (html) => html.replaceAll("&#39;", "'").replaceAll("&amp;", "&");
+  const resume = decode(read("cv/index.html"));
+  const homepage = decode(read("index.html"));
   for (const value of [cv.name, cv.phone, cv.email, cv.github, cv.linkedin]) {
     assert.ok(homepage.includes(value), `Missing ${value} on the homepage`);
     assert.ok(resume.includes(value), `Missing ${value} on the CV`);
   }
-  for (const value of [cv.title, cv.location, cv.summary, ...Object.values(cv.skills)]) {
+  for (const value of [
+    cv.title,
+    cv.location,
+    cv.oneliner,
+    cv.summary,
+    ...Object.values(cv.skills),
+  ]) {
     assert.ok(resume.includes(value), `Missing ${value} on the CV`);
   }
-  for (const [heading, entries] of Object.entries(cv.history)) {
-    assert.ok(resume.includes(heading));
-    for (const { company, job, date, work } of entries) {
-      for (const value of [company, job, date, ...work]) {
-        assert.ok(resume.includes(value), `Missing ${value} for ${company}`);
-      }
+  for (const { company, job, date, duration, work } of Object.values(cv.history).flat()) {
+    for (const value of [company, job, date, ...work]) {
+      assert.ok(resume.includes(value), `Missing ${value} for ${company}`);
     }
+    if (duration) assert.ok(resume.includes(duration));
   }
 });
 
-test("the CV opens a separate print page with the same entries", () => {
+test("the homepage opens the same standalone CV for reading and printing", () => {
   const resume = read("cv/index.html");
   const print = read("cv/print/index.html");
-  const link = resume.match(/<a\b[^>]*href="\/cv\/print\/"[^>]*>/)?.[0];
+  const homepage = read("index.html");
+  assert.match(homepage, /href="\/cv\/"/);
+  const link = homepage.match(/<a\b[^>]*href="\/cv\/print\/"[^>]*>/)?.[0];
   assert.match(link, /target="_blank"/);
   assert.doesNotMatch(resume, /window\.print\(/);
   assert.match(print, /window\.print\(/);
-  assert.doesNotMatch(print, /<nav\b|<footer\b|Drucken \/ PDF/);
-  const entries = (html) => html.match(/<section\b[^>]*>[\s\S]*?<\/section>/g);
-  assert.deepEqual(entries(print), entries(resume));
+  for (const page of [resume, print]) {
+    assert.match(page, /href="\/print\.css"/);
+    assert.doesNotMatch(page, /<nav\b|<footer\b|Drucken \/ PDF/);
+    const headings = [...page.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((match) => match[1]);
+    assert.deepEqual(headings, ["Professional Profile", "Skills", "Career"]);
+  }
+  const document = (html) => html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
+  assert.equal(document(print), document(resume));
 });
 
 test("the archive lists each project once, including work from both portfolios", () => {

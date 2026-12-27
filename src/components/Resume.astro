@@ -1,255 +1,86 @@
 ---
 import CV from "../content/cv.json";
 import { cleanLink } from "../utils/link";
+
+const career = Object.values(CV.history).flat();
 ---
 
-<article lang="en">
-  <div class="heading">
-    <h1>
-      {CV.name} <span>{CV.title}</span>
-    </h1>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>cv-{CV.printname}</title>
+    <link rel="stylesheet" href="/print.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL("/cv/", Astro.site)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <main>
+      <div id="head">
+        <h1>
+          {CV.name} - {CV.title}
+        </h1>
+        <div>
+          Location: <b>{CV.location}</b> - Mobile:
+          <a href={"tel:" + CV.phone.replaceAll(" ", "")}>
+            <b>{CV.phone}</b>
+          </a>{" "}
+          - E-Mail:
+          <a href={"mailto:" + CV.email}>
+            <b>{CV.email}</b>
+          </a>
+        </div>
+        <!-- prettier-ignore -->
+        <div>
+          GitHub: <a href={CV.github}><b>{cleanLink(CV.github)}</b></a> - LinkedIn:
+          <a href={CV.linkedin}><b>{cleanLink(CV.linkedin)}</b></a>
+        </div>
+      </div>
+      <div id="profile">
+        <h2>Professional Profile</h2>
+        <p>
+          <i>{CV.oneliner}</i>
+        </p>
+        <p>{CV.summary}</p>
+      </div>
+      <div id="skills">
+        <h2>Skills</h2>
+        {Object.entries(CV.skills).map(([skill, tools]) => (
+          <p>
+            <b>{skill}:</b> {tools}
+          </p>
+        ))}
+      </div>
+      <div id="career">
+        <h2>Career</h2>
+        {career.map((step) => (
+          <section>
+            <h3>
+              {step.company} - {step.job}
+            </h3>
+            <small>
+              {step.date} {step.duration && <> | {step.duration}</>}
+            </small>
+            <ul>
+              {step.work.map((task) => (
+                <li>{task}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
     <slot />
-  </div>
-  <address>
-    <div>
-      <span>{CV.location}</span>
-      <a href={"tel:" + CV.phone.replaceAll(" ", "")}>{CV.phone}</a>
-      <a href={"mailto:" + CV.email}>{CV.email}</a>
-    </div>
-    <div>
-      <a href={CV.github}>{cleanLink(CV.github)}</a>
-      <a href={CV.linkedin}>{cleanLink(CV.linkedin)}</a>
-    </div>
-  </address>
-
-  <h2>Professional Profile</h2>
-  <p>{CV.summary}</p>
-
-  <h2>Core Skills</h2>
-  <dl>
-    {Object.entries(CV.skills).map(([skill, tools]) => (
-      <>
-        <dt>{skill}</dt>
-        <dd>{tools}</dd>
-      </>
-    ))}
-  </dl>
-
-  {Object.entries(CV.history).map(([title, steps]) => (
-    <>
-      <h2>{title}</h2>
-      {steps.map((step) => (
-        <section>
-          <h3>
-            {step.company} <span>{step.job}</span>
-          </h3>
-          <p class="date">{step.date}</p>
-          <ul>
-            {step.work.map((task) => (
-              <li>{task}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </>
-  ))}
-</article>
+  </body>
+</html>
 
 <style>
-  article {
-    max-width: 920px;
-    margin: auto;
-    padding: 40px var(--pad) 80px;
-    font:
-      16px/1.5 system-ui,
-      sans-serif;
-    letter-spacing: normal;
-    overflow-wrap: anywhere;
+  a {
+    color: black;
   }
-  .heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    letter-spacing: -0.02em;
-    text-wrap: initial;
-  }
-  h1 {
-    font-size: clamp(32px, 3.5vw, 40px);
-  }
-  h1 span,
-  h3 span {
-    display: inline-block;
-    font-style: italic;
-    font-weight: normal;
-    font-size: 0.9em;
-    letter-spacing: normal;
-  }
-  h1 span {
-    font-size: 0.7em;
-  }
-  h1 span::before,
-  h3 span::before {
-    content: "— ";
-    font-style: normal;
-  }
-  address {
-    margin-top: 12px;
-    font-size: 0.92em;
-    line-height: 1.65;
-    font-style: normal;
-  }
-  address div {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 22px;
-  }
-  address a {
-    text-decoration: underline;
-    text-decoration-color: var(--muted);
-    text-underline-offset: 3px;
-  }
-  address a:hover {
-    text-decoration-color: var(--orange);
-  }
-  h2 {
-    margin: 1.1em 0 0.4em;
-    padding-bottom: 0.2em;
-    border-bottom: 1px solid currentColor;
-    font-size: 1.55em;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.2em 1.5em;
-    margin: 0;
-  }
-  dt {
-    font-weight: 600;
-  }
-  dd {
-    margin: 0;
-  }
-  dd,
-  ul {
-    color: var(--text);
-  }
-  section {
-    margin-top: 1em;
-  }
-  section + section {
-    margin-top: 1.6em;
-  }
-  h3 {
-    font-size: 1.25em;
-    line-height: 1.3;
-  }
-  .date {
-    margin-top: 0.15em;
-    font-size: 0.875em;
-    color: var(--muted);
-  }
-  ul {
-    margin-top: 0.45em;
-    padding-left: 1.25em;
-    text-wrap: pretty;
-  }
-  li {
-    padding-left: 0.2em;
-  }
-  @media screen and (max-width: 860px) {
-    h1 span,
-    h3 span {
-      display: block;
-    }
-    h1 span::before,
-    h3 span::before {
-      content: none;
-    }
-  }
-  @media screen and (max-width: 600px) {
-    article {
-      padding-block: 28px 48px;
-      font-size: 15px;
-    }
-    .heading {
-      align-items: flex-start;
-    }
-    dl {
-      grid-template-columns: auto;
-      row-gap: 0;
-    }
-    dd + dt {
-      margin-top: 0.5em;
-    }
-    address {
-      line-height: 1.85;
-    }
-  }
-  @media screen and (max-width: 500px) {
-    h1 {
-      font-size: min(8vw, 32px);
-    }
-  }
-  @media print {
-    @page {
-      size: A4;
-      margin: 16mm 17mm;
-      @bottom-right {
-        content: counter(page) " / " counter(pages);
-        font:
-          9pt Georgia,
-          "Times New Roman",
-          serif;
-        color: #555;
-      }
-    }
-    :global(html),
-    :global(body),
-    :global(main.frame) {
-      --text: black;
-      --muted: #333;
-      display: block;
-      min-height: 0;
-      width: auto;
-      color: black;
-      background: white;
-      border: 0;
-      color-scheme: light;
-    }
-    article {
-      padding: 0;
-      font:
-        11pt/1.42 Georgia,
-        "Times New Roman",
-        serif;
-    }
-    h1 {
-      font-size: 23pt;
-    }
-    address {
-      margin-top: 5pt;
-      line-height: 1.35;
-    }
-    h2 {
-      margin: 0.85em 0 0.35em;
-      padding-bottom: 0.1em;
-      break-after: avoid;
-    }
-    h3 {
-      font-size: 1.16em;
-    }
-    dl,
-    section {
-      break-inside: avoid;
-    }
-    li + li {
-      margin-top: 0.15em;
-    }
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    text-decoration: none;
   }
 </style>
