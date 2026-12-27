@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 
 export const GET: APIRoute<{ preview: Preview }> = async ({ params, props }) => {
-  const { title, label, cover, screenshot } = props.preview;
+  const { title, label, image } = props.preview;
   const canvas = createCanvas(1200, 630);
   const ctx = canvas.getContext("2d");
   const ink = "#101010";
@@ -64,6 +64,12 @@ export const GET: APIRoute<{ preview: Preview }> = async ({ params, props }) => 
 
   async function frame(src: string, x: number, y: number, w: number, h: number, browser = false) {
     const image = await loadImage("public" + src);
+    // Fit wide illustrations without clipping them or leaving space below the image.
+    if (browser) {
+      const height = Math.min(h, Math.round((image.height * w) / image.width) + 42);
+      y += Math.round((h - height) / 2);
+      h = height;
+    }
     rect(ink, x + 9, y + 9, w, h);
     rect(ink, x - 3, y - 3, w + 6, h + 6);
     if (browser) {
@@ -72,7 +78,7 @@ export const GET: APIRoute<{ preview: Preview }> = async ({ params, props }) => 
       y += 42;
       h -= 42;
     }
-    const crop = (image.width * h) / w;
+    const crop = Math.min(image.height, (image.width * h) / w);
     const start = browser ? 0 : (image.height - crop) / 2;
     ctx.drawImage(image, 0, start, image.width, crop, x, y, w, h);
   }
@@ -86,11 +92,7 @@ export const GET: APIRoute<{ preview: Preview }> = async ({ params, props }) => 
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  if (cover) {
-    const image = await loadImage("public" + cover);
-    const height = (image.width * canvas.height) / canvas.width;
-    ctx.drawImage(image, 0, (image.height - height) / 2, image.width, height, 0, 0, 1200, 630);
-  } else if (params.slug === "projekte") {
+  if (params.slug === "projekte") {
     heading(88, 172, 490);
     const covers = projects.flatMap((project) => (project.cover ? [project.cover.image] : []));
     const slots = [
@@ -99,9 +101,9 @@ export const GET: APIRoute<{ preview: Preview }> = async ({ params, props }) => 
       [616, 330],
     ];
     for (const [i, [x, y]] of slots.entries()) await frame(covers[i], x, y, 520, 250);
-  } else if (screenshot) {
+  } else if (image) {
     heading(65, 315, 468);
-    await frame(screenshot, 573, 101, 565, 420, true);
+    await frame(image, 573, 101, 565, 420, true);
   } else if (params.slug === "cv") {
     heading(77, 315, 620);
     ctx.drawImage(await loadImage("public/images/daniel-moessner.png"), 655, 95, 535, 535);

@@ -5,8 +5,7 @@ export interface Preview {
   label: string;
   title: string;
   alt: string;
-  cover?: string;
-  screenshot?: string;
+  image?: string;
 }
 
 function parrot(label: string, title: string): Preview {
@@ -37,14 +36,7 @@ export const previews: Record<string, Preview> = {
 for (const project of projects) {
   const { slug, title, kind, year, cover, screenshot, metaTitle } = project;
   const label = `${kind} / ${year}`;
-  previews[`referenzen/${slug}`] =
-    cover || screenshot
-      ? {
-          label,
-          title,
-          cover: cover?.image,
-          screenshot,
-          alt: cover?.alt ?? `Projektansicht von ${title}`,
-        }
-      : parrot(label, metaTitle);
+  const image = screenshot ?? cover?.image;
+  const alt = !screenshot && cover ? cover.alt : `Projektansicht von ${title}`;
+  previews[`referenzen/${slug}`] = image ? { label, title, image, alt } : parrot(label, metaTitle);
 }
