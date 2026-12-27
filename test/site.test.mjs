@@ -48,13 +48,12 @@ test("the built CV and homepage reflect the shared CV data", () => {
   }
 });
 
-test("the homepage opens the same standalone CV for reading and printing", () => {
+test("the homepage links only to the reading version of the CV", () => {
   const resume = read("cv/index.html");
   const print = read("cv/print/index.html");
   const homepage = read("index.html");
   assert.match(homepage, /href="\/cv\/"/);
-  const link = homepage.match(/<a\b[^>]*href="\/cv\/print\/"[^>]*>/)?.[0];
-  assert.match(link, /target="_blank"/);
+  assert.doesNotMatch(homepage, /\/cv\/print|Drucken \/ PDF/);
   assert.doesNotMatch(resume, /window\.print\(/);
   assert.match(print, /window\.print\(/);
   for (const page of [resume, print]) {

@@ -68,7 +68,7 @@ Verantwortlicher im Sinne der Datenschutz-Grundverordnung, sonstiger in den Mitg
 
 Tortuga Webdesign
 
-Daniel Mössner
+Daniel Mößner
 
 Waldweg 17
 

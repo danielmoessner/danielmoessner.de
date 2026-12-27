@@ -6,7 +6,7 @@ description: Anbieter und Kontaktdaten von Tortuga Webdesign.
 
 ## Tortuga Webdesign
 
-Daniel Mössner\
+Daniel Mößner\
 Waldweg 17\
 85386 Eching
 

@@ -134,7 +134,7 @@ export const projects: Project[] = [
     kind: "Software",
     tags: ["Django", "Vue", "Event Sourcing", "AWS"],
     description:
-      "Für das Marktforschungsteam von FactField habe ich das Datenmanagement neu entwickelt. Wir sind Projekt für Projekt auf die neue Plattform umgezogen. Die einzelnen Änderungen bleiben als Ereignisse gespeichert. So lässt sich später nachvollziehen, wie sich ein Datensatz von der Recherche bis zur Veröffentlichung verändert hat.",
+      "Für das Marktforschungsteam von FactField habe ich das Datenmanagement neu entwickelt. Beim Umstieg auf die neue Plattform habe ich das Team Projekt für Projekt begleitet. Die einzelnen Änderungen bleiben als Ereignisse gespeichert. So lässt sich später nachvollziehen, wie sich ein Datensatz von der Recherche bis zur Veröffentlichung verändert hat.",
   },
   {
     slug: "katharina-greuner",

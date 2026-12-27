@@ -1,10 +1,13 @@
 ---
 import Icon from "./Icon.astro";
+import CV from "../content/cv.json";
 ---
 
 <footer>
   <div class="frame">
-    <span>© {new Date().getFullYear()} Daniel Mössner</span>
+    <span>
+      © {new Date().getFullYear()} {CV.name}
+    </span>
     <a href="/artikel/">Artikel</a>
     <a href="/impressum/">Impressum</a>
     <a href="/datenschutz/">Datenschutz</a>

@@ -9,7 +9,7 @@ type Props = ArticleMeta | { frontmatter: ArticleMeta };
 const { title, description } = "frontmatter" in Astro.props ? Astro.props.frontmatter : Astro.props;
 ---
 
-<Layout title={title + " – Daniel Mössner"} description={description}>
+<Layout title={title} description={description}>
   <article>
     <a class="link" href="/">
       <Icon name="back" /> Startseite

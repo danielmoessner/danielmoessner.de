@@ -8,7 +8,7 @@ Bei einem Maschinenverleih will ich wissen, welche Maschine ich für meine Arbei
 
 ## 1. Den Weg skizzieren
 
-Wer kommt auf die Seite und was möchte die Person erledigen? Ich zeichne den kürzesten Weg dorthin auf. Beim Verleih führt er vom Sortiment über die technischen Daten bis zur Reservierung. Jetzt lässt sich entscheiden, welche Informationen wir brauchen und wer sie später aktuell hält.
+Wer kommt auf die Seite und was möchte die Person erledigen? Ich zeichne den kürzesten Weg dorthin auf. Beim Verleih führt er vom Sortiment über die technischen Daten bis zur Reservierung. Dann kläre ich, welche Informationen auf die Seite gehören und wer sie später aktuell hält.
 
 ## 2. Die erste Seite bauen
 
