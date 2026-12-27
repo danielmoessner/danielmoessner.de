@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { loadImage } from "@napi-rs/canvas";
 import cv from "../src/content/cv.json" with { type: "json" };
 
 const pages = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
@@ -34,12 +35,44 @@ test("every page in the sitemap has a unique title and description", () => {
     const html = read(path.slice(1) + "index.html");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
-    assert.ok(title && title.includes(cv.name), path + " needs a title with the shared name");
+    assert.ok(title, path + " needs a title");
     assert.ok(description, path + " needs a description");
     assert.ok(!titles.has(title), path + " repeats a title");
     assert.ok(!descriptions.has(description), path + " repeats a description");
     titles.add(title);
     descriptions.add(description);
+  }
+});
+
+test("link previews match each page and only the CV titles include the name", async () => {
+  const images = new Set();
+  for (const page of pages) {
+    const html = read(page).replaceAll("&#38;", "&amp;");
+    if (/<meta http-equiv="refresh"/i.test(html)) continue;
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const meta = Object.fromEntries(
+      [...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(
+        ([, name, content]) => [name, content],
+      ),
+    );
+    assert.equal(title.includes(cv.name), page.startsWith("cv/"), page);
+    for (const prefix of ["og", "twitter"]) {
+      assert.equal(meta[prefix + ":title"], title, page);
+      assert.equal(meta[prefix + ":description"], meta.description, page);
+      assert.ok(meta[prefix + ":image:alt"], page);
+    }
+    assert.equal(meta["twitter:card"], "summary_large_image", page);
+    assert.equal(meta["twitter:image"], meta["og:image"], page);
+    const url = new URL(meta["og:image"]);
+    assert.equal(url.protocol, "https:", page);
+    if (page === "cv/print/index.html") {
+      assert.equal(url.pathname, "/og/cv.jpg");
+      continue;
+    }
+    assert.ok(!images.has(url.pathname), page + " repeats a preview");
+    images.add(url.pathname);
+    const image = await loadImage("dist" + url.pathname);
+    assert.deepEqual([image.width, image.height], [1200, 630], page);
   }
 });
 
