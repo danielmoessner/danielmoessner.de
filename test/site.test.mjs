@@ -43,6 +43,18 @@ test("the built CV and homepage reflect the shared CV data", () => {
   }
 });
 
+test("the CV opens a separate print page with the same entries", () => {
+  const resume = read("cv/index.html");
+  const print = read("cv/print/index.html");
+  const link = resume.match(/<a\b[^>]*href="\/cv\/print\/"[^>]*>/)?.[0];
+  assert.match(link, /target="_blank"/);
+  assert.doesNotMatch(resume, /window\.print\(/);
+  assert.match(print, /window\.print\(/);
+  assert.doesNotMatch(print, /<nav\b|<footer\b|Drucken \/ PDF/);
+  const entries = (html) => html.match(/<section\b[^>]*>[\s\S]*?<\/section>/g);
+  assert.deepEqual(entries(print), entries(resume));
+});
+
 test("the archive lists each project once, including work from both portfolios", () => {
   const links = [...read("projekte/index.html").matchAll(/href="(\/referenzen\/[^/"]+\/)"/g)].map(
     (match) => match[1],

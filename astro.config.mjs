@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: process.env.URL || "https://danielmoessner.netlify.app",
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith("/cv/print/") })],
   server: { port: 4888 },
   devToolbar: { enabled: false },
   redirects: {

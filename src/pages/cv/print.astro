@@ -1,0 +1,25 @@
+---
+import Resume from "../../components/Resume.astro";
+import CV from "../../content/cv.json";
+import "../../styles/site.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL("/cv/", Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{CV.name} – CV</title>
+  </head>
+  <body>
+    <main>
+      <Resume />
+    </main>
+    <script is:inline>
+      window.addEventListener("load", () => window.print(), { once: true });
+    </script>
+  </body>
+</html>

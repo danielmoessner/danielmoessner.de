@@ -13,7 +13,7 @@ Use Node 24 and run `npm ci`. Start the site with `npm run dev` at [localhost:48
 
 - Edit the archive in `src/content/projects.ts`. Preserve existing slugs for links from Tortuga Webdesign. Entries with a cover appear on the homepage in archive order.
 - Place original project screenshots in `public/images/projects/` as WebP files. The full screenshots load only on project pages.
-- Edit the English CV in [src/content/cv.json](src/content/cv.json). Astro builds `/cv/` from this file. The homepage uses the same name, email, phone and profile links. Add jobs under `history.Experience` and degrees under `history.Education`. Use **Drucken / PDF** on the CV to save the print version.
+- Edit the English CV in [src/content/cv.json](src/content/cv.json). The homepage uses the same name, email, phone and profile links. Add jobs under `history.Experience` and degrees under `history.Education`. On `/cv/`, **Drucken / PDF** opens `/cv/print/` in a new tab and starts the print dialog. Both pages render the same CV.
 - Articles live in `src/pages/artikel/`. The guide in `public/hilfestellungen/` keeps its original download path.
 
 Netlify publishes `dist/`. The build uses Netlify’s `URL` for the sitemap and canonical links and falls back to the original personal site URL locally. Existing paths from both sites are mapped in `astro.config.mjs`.
