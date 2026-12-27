@@ -1,0 +1,72 @@
+---
+import Layout from "./Layout.astro";
+import Icon from "../components/Icon.astro";
+interface ArticleMeta {
+  title: string;
+  metaTitle?: string;
+  description: string;
+}
+type Props = ArticleMeta | { frontmatter: ArticleMeta };
+const { title, metaTitle, description } =
+  "frontmatter" in Astro.props ? Astro.props.frontmatter : Astro.props;
+---
+
+<Layout title={metaTitle ?? title} description={description}>
+  <article>
+    <a class="link" href="/">
+      <Icon name="back" /> Startseite
+    </a>
+    <h1>
+      {title}
+      <span class="accent">.</span>
+    </h1>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Layout>
+<style>
+  article {
+    max-width: 880px;
+    padding: 48px var(--pad) 80px;
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin: 40px 0 32px;
+    hyphens: auto;
+  }
+  .prose {
+    font-size: clamp(14px, 1.3vw, 16px);
+  }
+  .prose :global(h2) {
+    font-size: 1.45em;
+    margin: 36px 0 16px;
+  }
+  .prose :global(h3) {
+    font-size: 1.1em;
+    margin: 24px 0 12px;
+  }
+  .prose :global(h2),
+  .prose :global(h3) {
+    hyphens: auto;
+    line-height: 1.35;
+  }
+  .prose :global(p) {
+    margin-top: 16px;
+  }
+  .prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--ink);
+  }
+  .prose :global(a:hover) {
+    text-decoration-color: var(--orange);
+  }
+  .prose :global(ul) {
+    padding-left: 1.3em;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.75em;
+  }
+</style>

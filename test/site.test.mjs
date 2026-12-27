@@ -1,0 +1,114 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+import cv from "../src/content/cv.json" with { type: "json" };
+
+const pages = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
+const read = (file) => readFileSync("dist/" + file, "utf8");
+
+test("all internal links, fragments and images resolve in the static build", () => {
+  for (const page of pages) {
+    const links = read(page).matchAll(/(?:href|src)="(\/[^"]*|#[^"]*)"/g);
+    for (const [, href] of links) {
+      const { pathname, hash } = new URL(href, "https://example.org/" + page);
+      const file = pathname.slice(1) + (pathname.endsWith("/") ? "index.html" : "");
+      assert.ok(existsSync("dist/" + file), page + " links to missing " + href);
+      if (hash) {
+        assert.ok(
+          read(file).includes('id="' + hash.slice(1) + '"'),
+          page + " links to missing " + href,
+        );
+      }
+    }
+  }
+});
+
+test("every page in the sitemap has a unique title and description", () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const urls = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.ok(urls.length > 0);
+
+  for (const [, url] of urls) {
+    const path = new URL(url).pathname;
+    const html = read(path.slice(1) + "index.html");
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1].trim();
+    assert.ok(title && title.includes(cv.name), path + " needs a title with the shared name");
+    assert.ok(description, path + " needs a description");
+    assert.ok(!titles.has(title), path + " repeats a title");
+    assert.ok(!descriptions.has(description), path + " repeats a description");
+    titles.add(title);
+    descriptions.add(description);
+  }
+});
+
+test("the built CV and homepage reflect the shared CV data", () => {
+  const decode = (html) => html.replaceAll("&#39;", "'").replaceAll("&amp;", "&");
+  const resume = decode(read("cv/index.html"));
+  const homepage = decode(read("index.html"));
+  for (const value of [cv.name, cv.phone, cv.email, cv.github, cv.linkedin]) {
+    assert.ok(homepage.includes(value), `Missing ${value} on the homepage`);
+    assert.ok(resume.includes(value), `Missing ${value} on the CV`);
+  }
+  for (const value of [
+    cv.title,
+    cv.location,
+    cv.oneliner,
+    cv.summary,
+    ...Object.values(cv.skills),
+  ]) {
+    assert.ok(resume.includes(value), `Missing ${value} on the CV`);
+  }
+  for (const { company, job, date, duration, work } of Object.values(cv.history).flat()) {
+    for (const value of [company, job, date, ...work]) {
+      assert.ok(resume.includes(value), `Missing ${value} for ${company}`);
+    }
+    if (duration) assert.ok(resume.includes(duration));
+  }
+});
+
+test("the profile opens the CV in a new tab and both CV routes prompt for printing", () => {
+  const resume = read("cv/index.html");
+  const print = read("cv/print/index.html");
+  const homepage = read("index.html");
+  const profile = homepage.match(/<section\b[^>]*id="ueber-mich"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert.equal(homepage.match(/href="\/cv\/"/g)?.length, 1);
+  assert.match(profile, /href="\/cv\/"[^>]*target="_blank"[^>]*rel="noopener"/);
+  assert.doesNotMatch(homepage, /\/cv\/print|Drucken \/ PDF|window\.print\(/);
+  for (const page of [resume, print]) {
+    assert.equal(page.match(/window\.print\(/g)?.length, 1);
+    assert.match(page, /href="\/print\.css"/);
+    assert.doesNotMatch(page, /<nav\b|<footer\b|Drucken \/ PDF/);
+    const headings = [...page.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((match) => match[1]);
+    assert.deepEqual(headings, ["Professional Profile", "Skills", "Career"]);
+  }
+  const document = (html) => html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
+  assert.equal(document(print), document(resume));
+});
+
+test("the archive lists each project once, including work from both portfolios", () => {
+  const links = [...read("projekte/index.html").matchAll(/href="(\/referenzen\/[^/"]+\/)"/g)].map(
+    (match) => match[1],
+  );
+  const projects = pages.filter(
+    (page) => page.startsWith("referenzen/") && page !== "referenzen/index.html",
+  );
+  assert.equal(links.length, projects.length);
+  assert.equal(new Set(links).size, links.length);
+  assert.ok(links.includes("/referenzen/lodge2713/"));
+  assert.ok(links.includes("/referenzen/factfield/"));
+  assert.ok(links.includes("/referenzen/vfr-garching-trainingsdatenbank/"));
+});
+
+test("old profile, contact and portfolio routes still lead to the right content", () => {
+  for (const [page, target] of Object.entries({
+    "ueber-mich": "/#ueber-mich",
+    "ueber-uns": "/#ueber-mich",
+    kontakt: "/#kontakt",
+    referenzen: "/projekte/",
+    portfolio: "/projekte/",
+  })) {
+    assert.ok(read(page + "/index.html").includes("url=" + target), page);
+  }
+});

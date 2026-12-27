@@ -1,5 +1,5 @@
 {
-  "name": "teal-telescope",
+  "name": "danielmoessner.de",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -7,9 +7,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "npm run build && node --test",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "astro": "==5.*"
   }
 }

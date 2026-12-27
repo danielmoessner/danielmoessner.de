@@ -1,145 +1,243 @@
 ---
-import Cta from "../components/Cta.astro";
-import Footer from "../components/Footer.astro";
-import Nav from "../components/Nav.astro";
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { projects } from "../content/projects";
+
+const featured = projects.filter((project) => project.cover);
 ---
 
-<Layout title="Daniel Mössner" description="">
-  <Nav />
-  <section>
-    <article>
-      <!-- <div style="display: flex;">
-        <figure>
-          <img
-            src="./start.gif"
-            alt="Ein altes Flugzeug"
-            style="max-height: 150px;"
-          />
-          <small>Vorher</small>
-        </figure>
-        <figure style="">
-          <img
-            src="./after.gif"
-            alt="Ein Spaceship"
-            style="max-height: 150px;"
-          />
-          <small>Nachher</small>
-        </figure>
-      </div> -->
-      <h1 style="margin-top: 0;">
-        Maßgeschneiderte Programmierung um Ihren Betrieb zu modernisieren
-      </h1>
-      <p>
-        Als Softwareentwickler mit langjähriger Erfahrung in der Automatisierung
-        von Geschäftsprozessen, helfe ich Ihnen, Ihre Arbeitsabläufe zu
-        optimieren und zu automatisieren.
-      </p>
-      <h2>Das Problem</h2>
-      <p>
-        Mittlerweile gibt es immer mehr IT-Systeme die nicht up-to-date gehalten
-        worden sind und nicht mehr auf den neuesten Stand gebracht werden
-        können. Teilweise, weil die Technologie nicht mehr weiterentwickelt wird
-        oder weil die Entwickler nicht mehr verfügbar sind.
-      </p>
-      <p>
-        Das kann dazu führen, dass Unternehmen Ihre Wettbewerbsfähigkeit
-        verlieren oder nach Gesetzesänderungen gar nicht mehr agieren können.
-        Auch die Entwicklung von neuen Funktionen und Verbesserungen ist nicht
-        mehr möglich.
-      </p>
-      <h2>Die Lösung</h2>
-      <p>
-        Ich helfe Ihnen dabei, Ihr bestehendes System zu analysieren und zu
-        modernisieren. Dabei wird auf Methoden und Technologien zurück
-        gegriffen, die Sie für die nächsten Jahre auf dem neuesten Stand halten
-        und mit denen Ihnen nicht dasselbe Schicksal ereilt wie zuvor. Mein Ziel
-        ist es dafür zu sorgen, dass Sie der Konkurrenz Meilenschritte
-        vorrauseilen.
-      </p>
-      <h2>Ihre Vorteile</h2>
-      <p>
-        Viele Unternehmen haben Ihre Prozesse über Jahre hinweg entwickelt und
-        verfeinert, aber die IT ist stehen geblieben. Dabei geht es soweit, dass
-        keine neuen Funktionen mehr eingebaut werden können.
-      </p>
-      <p>
-        Ich habe mich darauf spezialisiert, bestehende Systeme zu analysieren
-        und Schritt für Schritt zu ersetzen, damit Sie wieder der Konkurrenz
-        vorauseilen. Für Sie ergeben sich folgende Vorteile:
-      </p>
-      <ul>
-        <li>
-          <b>Neue Funktionen</b> - Ihr System wird einfach erweitert und auf neue
-          Bedingungen angepasst werden können.
-        </li>
-        <li>
-          <b>Zeitersparnis</b> - Technik stellt kein Hinderniss mehr dar, sondern
-          Sie sollen mit so wenig Klicks wie möglich zum Ziel gelangen.
-        </li>
-        <li>
-          <b>Nachts ruhig schlafen</b> - Ihre Daten sind sicher und werden über mehrere
-          Backups gespeichert. Wenn der Computer abstürtzt is das kein Problem mehr.
-        </li>
-        <li>
-          <b>Von neuen Möglichkeiten profitieren</b> - Neue Technologien wie zum
-          Beispiel KI können einfach integriert werden und Arbeitsabläufe übernehmen.
-        </li>
-        <li>
-          <b>Prozesse die übereinstimmen</b> - Oft sehe ich große Unterschiede darin
-          wie ein altes System funktioniert und wie das Geschäft Prozesse abbildet.
-          Mein Ziel ist es technische Hindernisse und Umwege aus dem Weg zu schaffen
-          und Ihre Prozesse digital genauso abzubilden wie sie in der Realität ablaufen.
-        </li>
-      </ul>
-      <!-- <h2>Meine Referenzen</h2>
-      <p>
-        Ich habe bereits vielen Unternehmen geholfen von Grund auf Systeme zu
-        ersetzen oder neu zu entwerfen. Schauen Sie gerne in meine <a
-          href="/projekte">Referenzen</a
-        >
-        für aktuelle Programmierprojekte. Und eine noch genauere Übersicht über Technologien
-        und Methoden finden Sie in meinem <a href="/lebenslauf">Lebenslauf</a>.
-      </p> -->
-      <h2>Der Plan</h2>
-      <p>
-        Es klingt oft schwierig ein altes System von dem alles im Geschäft
-        abhängt zu erstzen, jedoch wird es mit dem folgenden Plan ziemlich
-        einfach. Es wird immer in drei Schritten vorgegangen.
-      </p>
-      <h3 style="font-weight: normal;">1. Prozessanalyse</h3>
-      <p>
-        Im ersten Schritt wird der bestehende Prozesse analysiert und überprüft
-        ob er ohne große Abhängigkeiten im neuen System umgesetzt werden können.
-        Gleichzeitig wird überprüft ob Daten vom neuen System in das alte oder
-        andersherum synchronisiert werden müssen. Damit sind nach der Analyse
-        die Handlungen die im neuen System abgebildet werden sollen klar,
-        genauso wie die möglicherweise auftretenden Schwierigkeiten.
-      </p>
-      <h3 style="font-weight: normal;">2. Entwicklung</h3>
-      <p>
-        Im nächsten Schritt findet die Entwicklung statt. Dabei wird
-        schrittweise vorgegangen, wobei Sie jederzeit testen und Feedback
-        abliefern können. Anfangs wird das neue System parallel zum alten laufen
-        und der Prozess kann in beiden Systemen durchgeführt werden. Sobald Sie
-        100% zufrieden sind und alles wie gewünscht funktioniert, geht es in
-        Schritt 3.
-      </p>
-      <h3 style="font-weight: normal;">3. Abschaltung und Schleife</h3>
-      <p>
-        Im dritten Schritt wird die erstzte Funktionalität im alten System
-        abgeschalten und das neue System übernimmt. Falls nötig werden die Daten
-        in beiden System synchronisiert. Die Synchronisation kann automatisch
-        oder manuell erfolgen und sorgt für den reibungslosen Betrieb beider
-        Systeme.
-      </p>
-      <p>
-        Danach geht es wieder in Schritt 1 und es wird der nächste Prozess der
-        ersetzt werden soll analysiert.
-      </p>
-
-      <Cta />
-    </article>
+<Layout
+  title="Software & Automatisierung in München"
+  description="Ich entwickle Software und automatisiere Abläufe für Unternehmen und Vereine. So landen Daten aus Anfragen direkt im Angebot und du sparst dir das Abtippen."
+>
+  <Hero />
+  <section class="divider" id="projekte">
+    <div class="heading">
+      <h2>
+        <span class="label">[01]</span> Was jetzt einfacher geht
+      </h2>
+      <a class="link" href="/projekte/">
+        Alle Projekte <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="projects">
+      {featured.map((project) => (
+        <a class="project" href={`/referenzen/${project.slug}/`}>
+          <div class="preview">
+            <img src={project.cover.image} alt="" width="960" height="540" />
+          </div>
+          <div class="label">
+            {project.kind} / {project.year}
+          </div>
+          <h3>
+            {project.title} <Icon name="arrow" size={20} />
+          </h3>
+          <p>{project.cover.caption}</p>
+        </a>
+      ))}
+    </div>
   </section>
-  <Footer />
+  <About />
+  <section class="divider plan" id="ablauf">
+    <div class="heading">
+      <h2>
+        <span class="label">[03]</span> Dein Projekt in drei Schritten
+      </h2>
+    </div>
+    <ol>
+      <li>
+        <h3>Die richtige Lösung finden</h3>
+        <p>
+          Im ersten Gespräch erzählst du mir, was einfacher werden soll. Wir finden den kürzesten
+          Weg dorthin und klären, was er kostet.
+        </p>
+      </li>
+      <li>
+        <h3>Schritt für&nbsp;Schritt entwickeln</h3>
+        <p>
+          Ich entwickle eine erste Version, die du direkt ausprobieren kannst. Dein Feedback fließt
+          von Anfang an in die Entwicklung ein.
+        </p>
+      </li>
+      <li>
+        <h3>Im Alltag Zeit sparen</h3>
+        <p>
+          Sobald du grünes Licht gibst, kümmere ich mich um den technischen Start. Anschließend
+          prüfe ich mit dir, ob die Lösung dir tatsächlich Arbeit abnimmt.
+        </p>
+      </li>
+    </ol>
+  </section>
+  <Contact />
 </Layout>
+<style>
+  .heading,
+  h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .heading {
+    padding: 34px var(--pad);
+  }
+  h2 {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: clamp(23px, 2vw, 28px);
+  }
+  h2 .label {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .projects,
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0 var(--pad) 52px;
+  }
+  ol {
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+  }
+  @media (min-width: 701px) {
+    li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      counter-increment: list-item;
+    }
+    li p {
+      padding-right: 1rem;
+    }
+  }
+  li::before {
+    content: counter(list-item, decimal-leading-zero);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--orange);
+    color: #080808;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 48px;
+    right: -10px;
+    border-top: 1px dashed var(--muted);
+  }
+  li h3 {
+    display: block;
+    line-height: 1.3;
+    margin-block: 0 12px;
+  }
+  .preview {
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    background: var(--surface);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.35s ease;
+  }
+  .project:hover img {
+    transform: scale(1.05);
+  }
+  .project:hover :global(svg) {
+    color: var(--orange);
+    transform: translateX(4px);
+  }
+  .project .label {
+    margin-top: 18px;
+  }
+  h3 {
+    font-size: clamp(19px, 1.55vw, 22px);
+    margin-block: 7px;
+  }
+  p {
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  @media (max-width: 810px) {
+    .projects {
+      gap: 15px;
+    }
+    .project .label {
+      font-size: 10px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    p {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 700px) {
+    #projekte {
+      display: grid;
+      padding: 0 var(--pad) 34px;
+    }
+    #projekte .heading {
+      display: contents;
+    }
+    .plan .heading {
+      padding-block: 0;
+    }
+    h2 {
+      font-size: clamp(18px, 5.4vw, 25px);
+      gap: 10px;
+      padding: 29px 0;
+    }
+    .link {
+      order: 2;
+      justify-self: start;
+      margin-top: 26px;
+    }
+    .projects {
+      padding: 0;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    ol {
+      grid-template-columns: 1fr;
+      padding-bottom: 36px;
+    }
+    li {
+      padding: 0 0 0 48px;
+    }
+    li h3 {
+      margin-block: 5px 8px;
+    }
+    li::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0;
+    }
+    li:not(:last-child)::after {
+      inset: 44px auto -14px 17px;
+      border-top: 0;
+      border-left: 1px dashed var(--muted);
+    }
+    h3 {
+      font-size: 20px;
+    }
+    .project .label {
+      margin-top: 14px;
+    }
+  }
+</style>

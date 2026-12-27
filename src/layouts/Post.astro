@@ -1,0 +1,14 @@
+---
+import Article from "./Article.astro";
+interface Props {
+  frontmatter: { title: string; metaTitle?: string; description: string };
+}
+const { frontmatter } = Astro.props;
+---
+
+<Article {...frontmatter}>
+  <slot />
+  <p>
+    <a href="/artikel/">← Alle Artikel</a>
+  </p>
+</Article>

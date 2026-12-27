@@ -1,0 +1,211 @@
+---
+import CV from "../content/cv.json";
+import Icon from "./Icon.astro";
+import Parrot from "./Parrot.astro";
+---
+
+<section class="hero">
+  <div class="graph" aria-hidden="true"></div>
+  <div class="intro">
+    <div class="location">
+      <span class="name">{CV.name}</span>
+      <span class="focus">Software &amp; Automatisierung</span>
+      <span class="city">
+        <Icon name="pin" size={15} />
+        München<span class="country">, DE</span>
+      </span>
+      <time hidden></time>
+    </div>
+    <h1>
+      Wiederholen kann
+      <br />
+      sich der Papagei<span class="accent">.</span>
+    </h1>
+    <p>
+      In vielen Unternehmen und Vereinen geht wertvolle Zeit für wiederkehrende Aufgaben verloren.
+      Ich entwickle Software und automatisiere Abläufe, damit am Ende des Tages mehr vom Tag übrig
+      bleibt.
+    </p>
+    <div class="actions">
+      <a class="button" href="#kontakt">
+        Gespräch anfragen <Icon name="arrow" />
+      </a>
+      <a class="link" href="#projekte">
+        Projekte ansehen <Icon name="down" size={16} />
+      </a>
+    </div>
+  </div>
+  <Parrot />
+</section>
+<script>
+  const clock = document.querySelector("time")!;
+  const berlinTime = new Intl.DateTimeFormat("de-DE", {
+    timeZone: "Europe/Berlin",
+    timeStyle: "medium",
+  });
+  function tick() {
+    clock.textContent = berlinTime.format(new Date());
+  }
+  tick();
+  clock.hidden = false;
+  setInterval(tick, 1000);
+</script>
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+    grid-template-columns: 1.16fr 1fr;
+    gap: 3%;
+    padding: clamp(56px, 5.7vw, 80px) var(--pad);
+    overflow: hidden;
+  }
+  .graph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent 12%, #0002 32%, black 70%);
+  }
+  .intro {
+    container-type: inline-size;
+  }
+  .location {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: clamp(12px, 2.2cqw, 13px);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .name {
+    font-weight: 700;
+  }
+  .focus::before {
+    content: "·";
+    margin-right: 10px;
+    color: var(--muted);
+  }
+  .city,
+  time {
+    color: var(--muted);
+  }
+  @container (min-width: 280px) {
+    .city {
+      margin-inline-start: 8px;
+    }
+  }
+  .city :global(svg) {
+    vertical-align: -0.2em;
+    color: var(--orange);
+    stroke-width: 2.4;
+  }
+  time::before {
+    content: "/";
+    margin-right: 10px;
+  }
+  h1 {
+    margin: 22px 0;
+    font-size: min(10.5cqw, 61px);
+    line-height: 1.07;
+    letter-spacing: -0.055em;
+  }
+  p {
+    max-width: 50ch;
+    text-wrap: pretty;
+    font-size: clamp(15px, 1.24vw, 17px);
+    line-height: 1.65;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(20px, 2.1vw, 32px);
+    margin-top: 34px;
+  }
+  .link {
+    gap: 5px;
+    font-weight: 500;
+  }
+  @container (max-width: 510px) {
+    time {
+      display: none;
+    }
+    .actions {
+      gap: 16px;
+    }
+    .button {
+      font-size: 14px;
+      padding: 0 14px;
+      gap: 9px;
+    }
+    .link {
+      font-size: 13px;
+    }
+    h1 {
+      margin-block: 16px;
+    }
+  }
+  @media (max-width: 810px) {
+    .hero {
+      grid-template-columns: 100%;
+      gap: 42px;
+      padding-block: 46px;
+    }
+    .intro {
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+    .graph {
+      mask-image: linear-gradient(0deg, black 10%, transparent 65%);
+    }
+    h1 {
+      margin-block: 18px;
+    }
+    p {
+      max-width: 54ch;
+    }
+    .actions {
+      margin-top: 24px;
+    }
+  }
+  @media (max-width: 500px) {
+    .hero {
+      gap: 34px;
+      padding-block: 36px;
+    }
+  }
+  @container (max-width: 460px) {
+    .button {
+      padding: 0 12px;
+      min-height: 43px;
+      font-size: 13px;
+      gap: 7px;
+    }
+    .link {
+      font-size: 12px;
+      gap: 3px;
+    }
+    .link :global(svg) {
+      width: 13px;
+    }
+  }
+  @container (max-width: 425px) {
+    .country {
+      display: none;
+    }
+  }
+  @container (max-width: 395px) {
+    .actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .name {
+      flex-basis: 100%;
+    }
+    .focus::before {
+      display: none;
+    }
+  }
+</style>

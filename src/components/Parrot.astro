@@ -1,0 +1,109 @@
+---
+import Icon from "./Icon.astro";
+
+const questions = [
+  "Wie lautet die Adresse noch mal?",
+  "Wann fängt das Training an?",
+  "Wer hat die Zahl geändert?",
+  "Ist am Freitag noch was frei?",
+  "Kannst du das Formular anpassen?",
+  "Wann fährt der Lkw jetzt los?",
+];
+---
+
+<div class="parrot">
+  <div class="bubble" role="status" aria-atomic="true">
+    {questions.map((question, index) => (
+      <span hidden={index !== 0}>{question}</span>
+    ))}
+  </div>
+  <img src="/favicon.svg" width="224" height="224" alt="Bunter Papagei in Pixelgrafik" />
+  <button type="button" aria-label="Noch mal – nächste Frage" hidden>
+    Noch mal <Icon name="repeat" size={16} />
+  </button>
+</div>
+<script>
+  const questions = document.querySelectorAll<HTMLSpanElement>(".parrot .bubble span");
+  const repeat = document.querySelector<HTMLButtonElement>(".parrot button")!;
+  let current = 0;
+  repeat.hidden = false;
+  repeat.addEventListener("click", () => {
+    questions[current].hidden = true;
+    current = (current + 1) % questions.length;
+    questions[current].hidden = false;
+  });
+</script>
+<style>
+  .parrot {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+  }
+  .bubble {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(2lh, auto);
+    align-items: center;
+    width: min(100% - 6px, 30ch);
+    padding: 14px 20px;
+    border: 1px solid var(--ink);
+    box-shadow: 5px 5px var(--ink);
+    background: var(--paper);
+    font-weight: 600;
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -11px;
+    left: 67%;
+    width: 20px;
+    height: 20px;
+    background: var(--paper);
+    border: solid var(--ink);
+    border-width: 0 1px 1px 0;
+    box-shadow: 5px 5px var(--ink);
+    transform: rotate(45deg);
+  }
+  img {
+    width: clamp(164px, 17vw, 224px);
+    height: auto;
+    transform: translateX(-4%);
+  }
+  :global([data-theme="dark"]) img {
+    filter: drop-shadow(2px 0 var(--ink)) drop-shadow(-2px 0 var(--ink))
+      drop-shadow(0 2px var(--ink)) drop-shadow(0 -2px var(--ink));
+  }
+  button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    transition:
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+  button:hover {
+    box-shadow: 3px 3px var(--ink);
+    transform: translate(-2px, -2px);
+  }
+  button:active {
+    box-shadow: none;
+    transform: none;
+  }
+  @media (max-width: 500px) {
+    img {
+      width: 128px;
+    }
+    .bubble {
+      padding: 10px 14px;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import CV from "../content/cv.json";
+import Icon from "./Icon.astro";
+---
+
+<section id="kontakt" class="divider graph">
+  <div class="label">[04] Kontakt</div>
+  <h2>
+    Zeit für ein erstes Gespräch<span class="accent">?</span>
+  </h2>
+  <p>Schreib mir, wann es dir passt, oder ruf mich direkt an. Du brauchst nichts vorzubereiten.</p>
+  <div class="email">
+    <a class="button" href={`mailto:${CV.email}?subject=Termin%20zum%20Kennenlernen`}>
+      {CV.email} <Icon name="diagonal" />
+    </a>
+    <button hidden title="E-Mail-Adresse kopieren" aria-label="E-Mail-Adresse kopieren">
+      <Icon name="copy" />
+    </button>
+    <span role="status"></span>
+  </div>
+  <a class="link" href={"tel:" + CV.phone.replaceAll(" ", "")}>
+    {CV.phone}
+  </a>
+</section>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>(".email button")!;
+  const message = document.querySelector<HTMLElement>(".email [role=status]")!;
+  if (navigator.clipboard) copy.hidden = false;
+  let timer: number;
+  copy.addEventListener("click", async () => {
+    const email = document.querySelector<HTMLAnchorElement>(".email a")!.textContent!.trim();
+    try {
+      await navigator.clipboard.writeText(email);
+      message.textContent = "Kopiert!";
+    } catch {
+      message.textContent = "Bitte die Adresse manuell kopieren.";
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      message.textContent = "";
+    }, 3000);
+  });
+</script>
+<style>
+  section {
+    padding: 72px var(--pad);
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    margin-block: 16px;
+  }
+  p {
+    max-width: 54ch;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .email {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    margin: 28px auto 18px;
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  button:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  [role="status"]:not(:empty) {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    padding: 2px 8px;
+  }
+  @media (max-width: 500px) {
+    section {
+      padding-block: 50px;
+    }
+    p {
+      font-size: 14px;
+    }
+    .button {
+      font-size: clamp(11px, 3.55vw, 14px);
+      gap: 6px;
+      padding: 0 9px;
+    }
+    button {
+      width: 40px;
+    }
+  }
+</style>

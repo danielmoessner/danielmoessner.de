@@ -1,0 +1,101 @@
+---
+import CV from "../content/cv.json";
+import { cleanLink } from "../utils/link";
+
+const career = Object.values(CV.history).flat();
+const title = `${CV.name} – ${CV.title} | CV`;
+const description = `${CV.name}, ${CV.title} in ${CV.location}. Experience in Python, TypeScript and software architecture. Opens the print dialog.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="stylesheet" href="/print.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL("/cv/", Astro.site)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <main>
+      <div id="head">
+        <h1>
+          {CV.name} - {CV.title}
+        </h1>
+        <div>
+          Location: <b>{CV.location}</b> - Mobile:
+          <a href={"tel:" + CV.phone.replaceAll(" ", "")}>
+            <b>{CV.phone}</b>
+          </a>{" "}
+          - E-Mail:
+          <a href={"mailto:" + CV.email}>
+            <b>{CV.email}</b>
+          </a>
+        </div>
+        <!-- prettier-ignore -->
+        <div>
+          GitHub: <a href={CV.github} target="_blank" rel="noopener noreferrer"><b>{cleanLink(CV.github)}</b></a> - LinkedIn:
+          <a href={CV.linkedin} target="_blank" rel="noopener noreferrer"><b>{cleanLink(CV.linkedin)}</b></a>
+        </div>
+      </div>
+      <div id="profile">
+        <h2>Professional Profile</h2>
+        <p>
+          <i>{CV.oneliner}</i>
+        </p>
+        <p>{CV.summary}</p>
+      </div>
+      <div id="skills">
+        <h2>Skills</h2>
+        {Object.entries(CV.skills).map(([skill, tools]) => (
+          <p>
+            <b>{skill}:</b> {tools}
+          </p>
+        ))}
+      </div>
+      <div id="career">
+        <h2>Career</h2>
+        {career.map((step) => (
+          <section>
+            <h3>
+              {step.company} - {step.job}
+            </h3>
+            <small>
+              {step.date} {step.duration && <> | {step.duration}</>}
+            </small>
+            <ul>
+              {step.work.map((task) => (
+                <li>{task}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </main>
+    <script define:vars={{ printTitle: `cv-${CV.printname}` }}>
+      window.addEventListener("beforeprint", () => {
+        const tabTitle = document.title;
+        document.title = printTitle;
+        // Some browsers never fire afterprint. Restore the title when scripts resume.
+        setTimeout(() => {
+          document.title = tabTitle;
+        }, 0);
+      });
+      window.addEventListener("load", () => window.print(), { once: true });
+    </script>
+  </body>
+</html>
+
+<style>
+  a {
+    color: black;
+  }
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    text-decoration: none;
+  }
+</style>
