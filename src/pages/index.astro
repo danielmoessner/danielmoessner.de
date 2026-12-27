@@ -49,24 +49,24 @@ const featured = projects.filter((project) => project.cover);
     </div>
     <ol>
       <li>
-        <h3>Strategie</h3>
+        <h3>Die richtige Lösung finden</h3>
         <p>
-          Im ersten Gespräch erzählst du mir, was einfacher werden soll. Danach zeige ich dir, wie
-          ich das umsetzen würde und was es kostet.
+          Im ersten Gespräch erzählst du mir, was einfacher werden soll. Wir finden den kürzesten
+          Weg dorthin und klären, was er kostet.
         </p>
       </li>
       <li>
-        <h3>Entwicklung</h3>
+        <h3>Schritt für&nbsp;Schritt entwickeln</h3>
         <p>
-          Du testest die erste Version mit Beispielen aus deinem Alltag. Mit deinem Feedback
-          entwickle ich sie Schritt für Schritt weiter.
+          Ich entwickle eine erste Version, die du direkt ausprobieren kannst. Dein Feedback fließt
+          von Anfang an in die Entwicklung ein.
         </p>
       </li>
       <li>
-        <h3>Launch</h3>
+        <h3>Im Alltag Zeit sparen</h3>
         <p>
-          Sobald du grünes Licht gibst, schalte ich alles frei. Beim ersten Einsatz prüfe ich mit
-          dir, ob der neue Ablauf Zeit spart.
+          Sobald du grünes Licht gibst, kümmere ich mich um den technischen Start. Anschließend
+          prüfe ich mit dir, ob die Lösung dir tatsächlich Arbeit abnimmt.
         </p>
       </li>
     </ol>
@@ -106,7 +106,18 @@ const featured = projects.filter((project) => project.cover);
   }
   li {
     position: relative;
-    padding-right: 1em;
+  }
+  @media (min-width: 701px) {
+    li {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      counter-increment: list-item;
+    }
+    li p {
+      padding-right: 1rem;
+    }
   }
   li::before {
     content: counter(list-item, decimal-leading-zero);
@@ -129,8 +140,9 @@ const featured = projects.filter((project) => project.cover);
     border-top: 1px dashed var(--muted);
   }
   li h3 {
+    display: block;
     line-height: 1.3;
-    margin-bottom: 12px;
+    margin-block: 0 12px;
   }
   .preview {
     overflow: hidden;
