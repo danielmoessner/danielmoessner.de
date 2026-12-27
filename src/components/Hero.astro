@@ -91,6 +91,11 @@ import Parrot from "./Parrot.astro";
   time {
     color: var(--muted);
   }
+  @container (min-width: 280px) {
+    .city {
+      margin-inline-start: 4px;
+    }
+  }
   .city :global(svg) {
     vertical-align: -0.2em;
     color: var(--orange);
