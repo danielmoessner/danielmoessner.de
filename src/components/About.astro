@@ -32,7 +32,9 @@ import Icon from "./Icon.astro";
         Lebenslauf <Icon name="arrow" />
       </a>
       <details>
-        <summary>Zertifikate</summary>
+        <summary>
+          <span>Zertifikate</span>
+        </summary>
         <ul>
           {CERTIFICATES.map((c) => (
             <li>
@@ -128,7 +130,7 @@ import Icon from "./Icon.astro";
     color: var(--muted);
   }
   li a:hover,
-  summary:hover {
+  summary:hover > span {
     text-decoration: underline var(--orange);
     text-underline-offset: 4px;
   }

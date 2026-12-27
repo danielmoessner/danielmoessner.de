@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import cv from "../src/content/cv.json" with { type: "json" };
 
 const pages = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
 const read = (file) => readFileSync("dist/" + file, "utf8");
@@ -17,6 +18,26 @@ test("all internal links, fragments and images resolve in the static build", () 
           read(file).includes('id="' + hash.slice(1) + '"'),
           page + " links to missing " + href,
         );
+      }
+    }
+  }
+});
+
+test("the built CV and homepage reflect the shared CV data", () => {
+  const resume = read("cv/index.html").replaceAll("&amp;", "&");
+  const homepage = read("index.html").replaceAll("&amp;", "&");
+  for (const value of [cv.name, cv.phone, cv.email, cv.github, cv.linkedin]) {
+    assert.ok(homepage.includes(value), `Missing ${value} on the homepage`);
+    assert.ok(resume.includes(value), `Missing ${value} on the CV`);
+  }
+  for (const value of [cv.title, cv.location, cv.summary, ...Object.values(cv.skills)]) {
+    assert.ok(resume.includes(value), `Missing ${value} on the CV`);
+  }
+  for (const [heading, entries] of Object.entries(cv.history)) {
+    assert.ok(resume.includes(heading));
+    for (const { company, job, date, work } of entries) {
+      for (const value of [company, job, date, ...work]) {
+        assert.ok(resume.includes(value), `Missing ${value} for ${company}`);
       }
     }
   }

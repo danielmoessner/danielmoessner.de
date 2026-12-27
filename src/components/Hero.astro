@@ -1,5 +1,5 @@
 ---
-import { CV } from "../content/_cv";
+import CV from "../content/cv.json";
 import Icon from "./Icon.astro";
 import Workspace from "./Workspace.astro";
 ---
@@ -11,10 +11,11 @@ import Workspace from "./Workspace.astro";
       <Icon name="pin" size={16} /> München, DE
       <time hidden></time>
     </div>
+    <!-- prettier-ignore -->
     <h1>
       Servus, ich bin
       <br />
-      Daniel Mössner<span class="accent">.</span>
+      {CV.name}<span class="accent">.</span>
     </h1>
     <p>
       Als Full-Stack-Entwickler gestalte ich seit 2017 Websites und entwickle individuelle Software
