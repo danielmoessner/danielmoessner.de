@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: process.env.URL || "https://danielmoessner.netlify.app",
+  site: "https://danielmoessner.de",
   integrations: [sitemap({ filter: (page) => !page.endsWith("/cv/print/") })],
   server: { port: 4888 },
   devToolbar: { enabled: false },

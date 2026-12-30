@@ -13,8 +13,7 @@ const key = path.slice(1).replace(/\/$/, "") || "index";
 const preview = previews[key];
 if (!preview) throw new Error(`Missing link preview for ${path}`);
 
-// Keep share images on the working Netlify host, independent of the canonical domain.
-const origin = import.meta.env.DEV ? Astro.url.origin : import.meta.env.VITE_URL;
+const origin = import.meta.env.DEV ? Astro.url.origin : Astro.site;
 const image = new URL(`/og/${key}.jpg`, origin);
 ---
 

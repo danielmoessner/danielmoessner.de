@@ -6,6 +6,8 @@ import cv from "../src/content/cv.json" with { type: "json" };
 
 const pages = readdirSync("dist", { recursive: true }).filter((file) => file.endsWith(".html"));
 const read = (file) => readFileSync("dist/" + file, "utf8");
+const origin = "https://danielmoessner.de";
+const locations = (file) => [...read(file).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
 test("all internal links, fragments and images resolve in the static build", () => {
   for (const page of pages) {
@@ -24,13 +26,28 @@ test("all internal links, fragments and images resolve in the static build", () 
   }
 });
 
+test("robots.txt points to a sitemap covering exactly the indexable canonical pages", () => {
+  assert.ok(read("robots.txt").includes(`Sitemap: ${origin}/sitemap-index.xml`));
+  assert.deepEqual(locations("sitemap-index.xml"), [`${origin}/sitemap-0.xml`]);
+  const expected = [];
+  for (const file of pages) {
+    if (!file.endsWith("index.html")) continue;
+    const html = read(file);
+    if (html.includes('name="robots" content="noindex"')) continue;
+    const url = origin + "/" + file.replace(/index\.html$/, "");
+    assert.ok(html.includes(`<link rel="canonical" href="${url}"`), file);
+    expected.push(url);
+  }
+  assert.deepEqual(locations("sitemap-0.xml").sort(), expected.sort());
+});
+
 test("every page in the sitemap has a unique title and description", () => {
   const titles = new Set();
   const descriptions = new Set();
-  const urls = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)];
+  const urls = locations("sitemap-0.xml");
   assert.ok(urls.length > 0);
 
-  for (const [, url] of urls) {
+  for (const url of urls) {
     const path = new URL(url).pathname;
     const html = read(path.slice(1) + "index.html");
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1].trim();
@@ -64,7 +81,7 @@ test("link previews match each page and only the CV titles include the name", as
     assert.equal(meta["twitter:card"], "summary_large_image", page);
     assert.equal(meta["twitter:image"], meta["og:image"], page);
     const url = new URL(meta["og:image"]);
-    assert.equal(url.protocol, "https:", page);
+    assert.equal(url.origin, origin, page);
     if (page === "cv/print/index.html") {
       assert.equal(url.pathname, "/og/cv.jpg");
       continue;
