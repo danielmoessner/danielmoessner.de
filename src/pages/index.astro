@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { projects } from "../content/projects";
@@ -40,11 +41,12 @@ const featured = projects.filter((project) => project.cover);
       ))}
     </div>
   </section>
+  <Services />
   <About />
   <section class="divider plan" id="ablauf">
     <div class="heading">
       <h2>
-        <span class="label">[03]</span> Dein Projekt in drei Schritten
+        <span class="label">[04]</span> Dein Projekt in drei Schritten
       </h2>
     </div>
     <ol>

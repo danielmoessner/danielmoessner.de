@@ -1,5 +1,6 @@
 import cv from "./cv.json";
 import { projects } from "./projects";
+import { services } from "./services";
 
 export interface Preview {
   label: string;
@@ -32,6 +33,10 @@ export const previews: Record<string, Preview> = {
   datenschutz: parrot("Tortuga Webdesign", "Datenschutz"),
   "404": parrot("Fehler 404", "Hier ist nur noch der Papagei"),
 };
+
+for (const { slug, title, headline } of services) {
+  previews[`leistungen/${slug}`] = parrot(title, headline);
+}
 
 for (const project of projects) {
   const { slug, title, kind, year, cover, screenshot, metaTitle } = project;
