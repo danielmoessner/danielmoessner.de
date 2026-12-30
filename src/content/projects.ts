@@ -14,6 +14,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "fahrschule-riek",
+    title: "Fahrschule Riek",
+    metaTitle: "Website mit Online-Anmeldung für die Fahrschule Riek",
+    metaDescription:
+      "Der Kurskalender der Fahrschule Riek zeigt freie Plätze an beiden Münchner Standorten. Fahrschüler melden sich direkt online zum Theorieunterricht an.",
+    year: 2026,
+    kind: "Website",
+    tags: ["Django", "Bootstrap 5", "Online-Anmeldung"],
+    description:
+      "Für die Münchner Fahrschule Riek habe ich eine Website mit Kurskalender entwickelt. Er zeigt für beide Standorte, wie viele Plätze in jeder Theoriestunde noch frei sind. Fahrschüler können sich direkt für den passenden Termin anmelden.",
+    url: "https://fahrschule-riek.de/",
+    screenshot: "/images/projects/fahrschule-riek.webp",
+  },
+  {
     slug: "versicherung-schroeder",
     title: "Versicherung Schröder",
     metaTitle: "Website für Versicherung Schröder in München",
