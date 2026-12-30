@@ -1,0 +1,157 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import ServiceIcon from "../../components/ServiceIcon.astro";
+import { services, type Service } from "../../content/services";
+import CV from "../../content/cv.json";
+
+interface Props {
+  service: Service;
+  next: Service;
+}
+
+export function getStaticPaths() {
+  return services.map((service, index) => ({
+    params: { slug: service.slug },
+    props: { service, next: services[(index + 1) % services.length] },
+  }));
+}
+
+const { service, next } = Astro.props;
+---
+
+<Layout title={service.metaTitle} description={service.description}>
+  <article>
+    <a class="link" href="/#leistungen">
+      <Icon name="back" /> Alle Leistungen
+    </a>
+    <div class="columns">
+      <div class="intro">
+        <div class="service">
+          <ServiceIcon slug={service.slug} size={48} />
+          <span class="label">{service.title}</span>
+        </div>
+        <h1>{service.headline}</h1>
+        <p>{service.intro}</p>
+        <a
+          class="button"
+          href={`mailto:${CV.email}?subject=${encodeURIComponent("Kennenlernen – " + service.title)}`}
+        >
+          Gespräch anfragen <Icon name="diagonal" />
+        </a>
+      </div>
+      <div class="steps">
+        {service.steps.map((step, index) => (
+          <section>
+            <h2>
+              <span class="label">[0{index + 1}]</span> {step.title}
+            </h2>
+            <p>{step.text}</p>
+          </section>
+        ))}
+        <aside>
+          <p>{service.example.text}</p>
+          <a class="link" href={service.example.href}>
+            {service.example.label} <Icon name="arrow" />
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <div class="divider">
+    <a class="link" href="/#kontakt">
+      Kontakt <Icon name="diagonal" />
+    </a>
+    <a class="link" href={`/leistungen/${next.slug}/`}>
+      {next.title} <Icon name="arrow" />
+    </a>
+  </div>
+</Layout>
+<style>
+  article {
+    padding: 38px var(--pad) 64px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    align-items: start;
+    gap: 9%;
+    margin-top: 40px;
+  }
+  .intro {
+    position: sticky;
+    top: 36px;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(29px, 3.1vw, 44px);
+    margin: 18px 0 24px;
+  }
+  .button {
+    margin-top: 28px;
+  }
+  p {
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+  section {
+    border-top: 1px solid var(--line);
+    padding-block: 24px 28px;
+  }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: clamp(19px, 1.65vw, 23px);
+  }
+  .label {
+    font-weight: 500;
+  }
+  aside {
+    padding: 6px 0 6px 22px;
+    border-left: 3px solid var(--orange);
+  }
+  aside .link {
+    margin-top: 12px;
+  }
+  .divider {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px var(--pad);
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    article {
+      max-width: 680px;
+      margin: auto;
+      padding-block: 28px 44px;
+    }
+    .columns {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-top: 28px;
+    }
+    .intro {
+      position: static;
+    }
+    h1 {
+      font-size: clamp(30px, 8vw, 42px);
+      margin: 10px 0 16px;
+    }
+    h2 {
+      line-height: 1.35;
+    }
+    p {
+      font-size: 14px;
+    }
+    .link {
+      font-size: 13px;
+    }
+  }
+</style>

@@ -16,6 +16,7 @@ import Icon from "./Icon.astro";
     </button>
     <nav id="navigation" aria-label="Hauptnavigation">
       <a href={Astro.url.pathname === "/" ? "#projekte" : "/projekte/"}>Projekte</a>
+      <a href="/#leistungen">Leistungen</a>
       <a href="/#ueber-mich">Über mich</a>
     </nav>
     <div class="theme" role="group" aria-label="Farbschema" hidden>
@@ -26,8 +27,10 @@ import Icon from "./Icon.astro";
         <Icon name="moon" size={17} />
       </button>
     </div>
-    <a class="button contact" href="/#kontakt" aria-label="Kontakt">
-      <span>Kontakt</span> <Icon name="diagonal" size={16} />
+    <a class="button contact" href="/#kontakt" aria-label="Gespräch anfragen – Kontakt">
+      <span class="long">Gespräch anfragen</span>
+      <span class="short">Kontakt</span>
+      <Icon name="diagonal" size={16} />
     </a>
   </div>
 </header>
@@ -143,12 +146,13 @@ import Icon from "./Icon.astro";
     gap: 12px;
     font-size: 14px;
   }
+  .short,
   .menu,
   .menu[aria-expanded="false"] :global(svg:last-child),
   .menu[aria-expanded="true"] :global(svg:first-child) {
     display: none;
   }
-  @media (max-width: 930px) {
+  @media (max-width: 1170px) {
     .bar {
       gap: 16px;
     }
@@ -157,7 +161,7 @@ import Icon from "./Icon.astro";
       margin-right: 0;
     }
   }
-  @media (max-width: 830px) {
+  @media (max-width: 1023px) {
     .bar {
       flex-wrap: wrap;
       min-height: 66px;
@@ -184,7 +188,13 @@ import Icon from "./Icon.astro";
       font-size: 17px;
     }
   }
-  @media (max-width: 570px) {
+  @media (max-width: 600px) {
+    .contact .long {
+      display: none;
+    }
+    .contact .short {
+      display: inline;
+    }
     .brand {
       font-size: clamp(14px, 4.35vw, 17px);
     }
@@ -220,7 +230,7 @@ import Icon from "./Icon.astro";
     .contact {
       padding: 0 8px;
     }
-    .contact span {
+    .contact .short {
       display: none;
     }
     .contact :global(svg) {

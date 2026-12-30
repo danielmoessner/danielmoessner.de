@@ -134,6 +134,17 @@ test("the archive lists each project once, including work from both portfolios",
   assert.ok(links.includes("/referenzen/vfr-garching-trainingsdatenbank/"));
 });
 
+test("the homepage links to all three original Tortuga service URLs", () => {
+  const homepage = read("index.html");
+  for (const slug of ["webdesign", "individuelle-programmierung", "google-ads"]) {
+    const url = `/leistungen/${slug}/`;
+    assert.ok(homepage.includes(`href="${url}"`));
+    const service = read(url.slice(1) + "index.html");
+    assert.ok(service.includes('href="/#leistungen"'));
+    assert.ok(service.includes(`href="mailto:${cv.email}?subject=`));
+  }
+});
+
 test("old profile, contact and portfolio routes still lead to the right content", () => {
   for (const [page, target] of Object.entries({
     "ueber-mich": "/#ueber-mich",
@@ -141,6 +152,9 @@ test("old profile, contact and portfolio routes still lead to the right content"
     kontakt: "/#kontakt",
     referenzen: "/projekte/",
     portfolio: "/projekte/",
+    leistungen: "/#leistungen",
+    "google-ads": "/leistungen/google-ads/",
+    "leistungen/google-werbung": "/leistungen/google-ads/",
   })) {
     assert.ok(read(page + "/index.html").includes("url=" + target), page);
   }
